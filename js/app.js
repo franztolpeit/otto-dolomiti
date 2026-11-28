@@ -24,7 +24,7 @@ empty_btn:["Gruppe planen","Crea un gruppo","Plan a group"],
 kind_ski:["Skifahren","Sci in pista","Skiing"],kind_tour:["Skitour","Scialpinismo","Ski tour"],demo:["Beispiel","Esempio","Example"],
 free_n:["{0} von {1} frei","{0} su {1} liberi","{0} of {1} free"],wait_n:["Warteliste: {0}","Lista d'attesa: {0}","Waitlist: {0}"],booked:["Ausgebucht","Al completo","Fully booked"],
 plan_ski:["Skitag organisieren","Organizza una giornata sugli sci","Organise a ski day"],plan_tour:["Skitour einladen","Invita a un'uscita di scialpinismo","Invite to a ski tour"],
-plan_p:["Du bist automatisch Platz 1. Max. 8 Personen, danach gilt „Sold out“ und neue Anmeldungen kommen auf die Warteliste.","Sei automaticamente il posto 1. Massimo 8 persone, poi è „Sold out“ e le nuove iscrizioni vanno in lista d'attesa.","You take seat 1. Max. 8 people, then it's sold out and new sign-ups join the waitlist."],
+plan_p:["Du bist Admin der Gruppe und Platz 1. Anmeldungen kommen als Anfrage zu dir: Du nimmst sie an oder lehnst sie ab. Max. 8 Personen, dann „Sold out“.","Sei l'admin del gruppo e il posto 1. Le iscrizioni arrivano a te come richieste: le accetti o le rifiuti. Massimo 8 persone, poi „Sold out“.","You're the group admin and seat 1. Sign-ups reach you as requests: you accept or decline them. Max. 8 people, then sold out."],
 l_kind:["Art","Tipo","Type"],l_title:["Titel","Titolo","Title"],ph_title:["z. B. Sella Ronda im Uhrzeigersinn","es. Sella Ronda in senso orario","e.g. Sella Ronda clockwise"],
 l_area:["Skigebiet","Comprensorio","Ski area"],l_route:["Route / Ziel","Percorso / Meta","Route / Goal"],ph_route:["z. B. Orange Runde","es. giro arancione","e.g. orange loop"],
 l_date:["Datum","Data","Date"],l_time:["Treffzeit","Ora di ritrovo","Meeting time"],l_meet:["Treffpunkt","Punto d'incontro","Meeting point"],ph_meet:["z. B. Talstation Ciampinoi, Wolkenstein","es. partenza Ciampinoi, Selva","e.g. Ciampinoi valley station, Selva"],
@@ -49,7 +49,7 @@ tab_info:["Infos","Info","Info"],tab_chat:["Chat","Chat","Chat"],tab_photos:["Fo
 join:["Anmelden · Platz {0}","Iscriviti · posto {0}","Join · seat {0}"],join_wait:["Auf die Warteliste","In lista d'attesa","Join the waitlist"],leave:["Abmelden","Cancellati","Leave"],leave_wait:["Von Warteliste nehmen","Esci dalla lista","Leave waitlist"],
 del_group:["Gruppe löschen","Elimina gruppo","Delete group"],del_q:["Gruppe wirklich löschen? Das kann nicht rückgängig gemacht werden.","Eliminare davvero il gruppo? Non si può annullare.","Really delete this group? This can't be undone."],del_yes:["Ja, löschen","Sì, elimina","Yes, delete"],cancel:["Abbrechen","Annulla","Cancel"],
 chat_locked:["Der Chat ist nur für Teilnehmer dieser Gruppe. Melde dich an, um mitzuschreiben.","La chat è solo per i partecipanti di questo gruppo. Iscriviti per scrivere.","The chat is for members of this group only. Join to take part."],
-chat_wait:["Du stehst auf der Warteliste. Der Chat öffnet sich, sobald du einen Platz hast.","Sei in lista d'attesa. La chat si apre quando hai un posto.","You're on the waitlist. The chat opens once you have a seat."],
+chat_wait:["Deine Anfrage ist noch offen. Der Chat öffnet sich, sobald der Organisator dich bestätigt.","La tua richiesta è in attesa. La chat si apre quando l'organizzatore ti conferma.","Your request is pending. The chat opens once the organiser accepts you."],
 chat_empty:["Noch keine Nachrichten. Sag Hallo und klärt Treffpunkt, Skipass und Hütte.","Ancora nessun messaggio. Saluta e organizzatevi su ritrovo, skipass e rifugio.","No messages yet. Say hi and sort out meeting point, ski pass and hut."],
 chat_ph:["Nachricht an die Gruppe …","Messaggio al gruppo …","Message the group …"],send:["Senden","Invia","Send"],photo:["Foto senden","Invia foto","Send photo"],
 photos_empty:["Noch keine Fotos. Teile Bilder vom Gipfel, von der Piste oder der Hütte.","Ancora nessuna foto. Condividi scatti dalla cima, dalla pista o dal rifugio.","No photos yet. Share shots from the summit, the piste or the hut."],
@@ -74,6 +74,27 @@ mode_live:["Live: Alle, mit denen du OTTO teilst, sehen Gruppen, Anmeldungen und
 mode_local:["Lokaler Modus: Daten werden nur in diesem Browser gespeichert.","Modalità locale: i dati restano solo in questo browser.","Local mode: data is stored in this browser only."],
 mode_slow:["Gruppen können gerade nicht geladen werden – Verbindung prüfen.","Impossibile caricare i gruppi – controlla la connessione.","Groups can't be loaded right now – check your connection."],
 mode_err:["Verbindung unterbrochen – Seite später neu öffnen.","Connessione interrotta – riapri la pagina più tardi.","Connection lost – reopen the page later."],
+req_title:["Bei der Gruppe anmelden","Iscriviti al gruppo","Join the group"],req_invited:["Du wurdest eingeladen!","Sei stato invitato!","You've been invited!"],
+req_p:["Gib deine Daten ein. {0} bestätigt deine Anmeldung oder lehnt sie ab.","Inserisci i tuoi dati. {0} conferma o rifiuta la tua iscrizione.","Enter your details. {0} will accept or decline your request."],
+l_name:["Dein Name","Il tuo nome","Your name"],l_phone:["Telefon / WhatsApp (optional)","Telefono / WhatsApp (facoltativo)","Phone / WhatsApp (optional)"],l_email:["E-Mail (optional)","E-mail (facoltativa)","Email (optional)"],
+l_skill:["Dein Können","Il tuo livello","Your level"],sk_beg:["Anfänger","Principiante","Beginner"],sk_int:["Fortgeschritten","Intermedio","Intermediate"],sk_adv:["Experte","Esperto","Expert"],
+l_gear:["Ich habe LVS-Gerät, Schaufel und Sonde dabei","Porto ARTVA, pala e sonda","I'll bring transceiver, shovel and probe"],l_msg:["Nachricht an den Organisator (optional)","Messaggio all'organizzatore (facoltativo)","Message to the organiser (optional)"],
+req_vis:["Dein Name ist für die Gruppe sichtbar. Telefon, E-Mail und Nachricht werden nur dem Organisator angezeigt.","Il tuo nome è visibile al gruppo. Telefono, e-mail e messaggio vengono mostrati solo all'organizzatore.","Your name is visible to the group. Phone, email and message are shown to the organiser only."],
+req_send:["Anfrage senden","Invia richiesta","Send request"],err_name:["Bitte gib deinen Namen ein.","Inserisci il tuo nome.","Please enter your name."],err_gear:["Für Skitouren ist die Notfallausrüstung Pflicht.","Per lo scialpinismo l'attrezzatura di sicurezza è obbligatoria.","Safety gear is required for ski tours."],
+back:["Zurück","Indietro","Back"],t_requested:["Anfrage gesendet – der Organisator entscheidet.","Richiesta inviata – decide l'organizzatore.","Request sent – the organiser decides."],
+st_pending:["Deine Anfrage wartet auf Bestätigung durch {0}.","La tua richiesta attende la conferma di {0}.","Your request is waiting for {0} to confirm."],st_declined:["Deine Anfrage wurde leider abgelehnt.","Purtroppo la tua richiesta è stata rifiutata.","Sorry, your request was declined."],st_in:["Du bist dabei!","Ci sei!","You're in!"],
+st_admin:["Du bist Admin dieser Gruppe","Sei l'admin di questo gruppo","You're the admin of this group"],
+withdraw:["Anfrage zurückziehen","Ritira richiesta","Withdraw request"],remove:["Entfernen","Rimuovi","Remove"],
+req_btn:["Anmelden","Iscriviti","Join"],req_btn_full:["Für Warteliste anfragen","Chiedi un posto in lista d'attesa","Request a waitlist spot"],
+adm_t:["Anfragen","Richieste","Requests"],adm_none:["Keine offenen Anfragen.","Nessuna richiesta aperta.","No open requests."],accept:["Annehmen","Accetta","Accept"],decline:["Ablehnen","Rifiuta","Decline"],
+adm_full:["Gruppe voll – erst einen Platz freimachen.","Gruppo pieno – libera prima un posto.","Group full – free a seat first."],t_accepted:["{0} ist jetzt dabei","{0} è nel gruppo","{0} is in"],t_declined_req:["Anfrage von {0} abgelehnt","Richiesta di {0} rifiutata","Declined {0}"],
+adm_list:["Teilnehmer & Kontakte","Partecipanti e contatti","Members & contacts"],req_n:["{0} Anfrage(n)","{0} richiesta/e","{0} request(s)"],st_badge_p:["Anfrage offen","Richiesta inviata","Request pending"],
+inv_req_t:["Anfragen zu deinen Gruppen","Richieste ai tuoi gruppi","Requests for your groups"],inv_inv_t:["Einladungen an dich","Inviti per te","Invites for you"],
+req_send_host:["Damit der Organisator deine Anfrage bekommt, schick sie ihm:","Per far arrivare la richiesta all'organizzatore, inviagliela:","So the organiser gets your request, send it to them:"],
+req_wa:["Hallo! Ich möchte bei „{0}“ mitmachen. Hier ist meine Anfrage in OTTO: {1}","Ciao! Vorrei partecipare a „{0}“. Ecco la mia richiesta su OTTO: {1}","Hi! I'd like to join “{0}”. Here's my OTTO request: {1}"],
+t_req_in:["Anfrage von {0} empfangen","Richiesta di {0} ricevuta","Request from {0} received"],t_req_foreign:["Diese Anfrage gehört zu einer Gruppe, die du auf diesem Gerät nicht verwaltest.","Questa richiesta riguarda un gruppo che non gestisci su questo dispositivo.","This request belongs to a group you don't manage on this device."],
+l_hostname:["Dein Name (als Organisator)","Il tuo nome (organizzatore)","Your name (organiser)"],
+org:["Organisator","Organizzatore","Organiser"],you:["du","tu","you"],
 reset:["Beispieldaten zurücksetzen","Ripristina dati di esempio","Reset example data"],close:["Schließen","Chiudi","Close"],prev:["Zurück","Indietro","Previous"],next:["Weiter","Avanti","Next"],
 };
 const AREAS=[["Cortina d'Ampezzo"],["Kronplatz","Plan de Corones","Kronplatz"],["Alta Badia"],["Gröden / Seiser Alm","Val Gardena / Alpe di Siusi","Val Gardena / Seiser Alm"],["Val di Fassa / Carezza"],["Arabba / Marmolada"],["3 Zinnen Dolomiten","Tre Cime Dolomiti","3 Zinnen Dolomites"],["Val di Fiemme / Obereggen"],["San Martino / Passo Rolle"],["Gitschberg Jochtal / Plose","Rio Pusteria / Bressanone","Gitschberg Jochtal / Plose"],["Alpe Lusia / San Pellegrino"],["Civetta"]];
@@ -144,16 +165,20 @@ let view="list",filter="all",openId=null,mtab="info",modeKey="mode_loading",pers
 const S={tours:{},signups:{},invites:{},chats:{}};
 const CHAT={};let chatSub=null,chatSubId=null;
 const NAMES={me:"Du",p1:"Giulia",p2:"Matthias",p3:"Sofia",p4:"Lukas",p5:"Chiara",p6:"Jonas",p7:"Elena",p8:"Thomas"};
-const F={kind:"ski",title:"",area:AREAS[0][0],route:"",date:addDays(7),time:"08:30",meet:"",level:"blue",hm:"",cap:8,note:""};
+const F={hostName:lsGet("otto-me-name")||"",kind:"ski",title:"",area:AREAS[0][0],route:"",date:addDays(7),time:"08:30",meet:"",level:"blue",hm:"",cap:8,note:""};
 const LS_KEY="otto-dolomiti-v2";
 
 function demo(){const D=(id,o)=>S.tours[id]={id,demo:true,at:1,...o};
  D("d1",{kind:"ski",title:"Sella Ronda – Orange Runde",area:"Gröden / Seiser Alm",route:"Im Uhrzeigersinn",date:addDays(7),time:"08:30",meet:"Talstation Ciampinoi, Wolkenstein",level:"red",cap:8,note:"Mittag auf einer Hütte am Pordoijoch. Dolomiti Superski Pass nötig.",host:"p1"});
  D("d2",{kind:"tour",title:"Skitour Fanes bei Sonnenaufgang",area:"Alta Badia",route:"Fanes-Hochebene",date:addDays(10),time:"06:00",meet:"Parkplatz Pederü",level:"blue",cap:6,hm:900,note:"LVS-Check am Parkplatz.",host:"p2"});
  D("d3",{kind:"ski",title:"Marmolada Gletscherabfahrt",area:"Arabba / Marmolada",route:"La Bellunese",date:addDays(14),time:"09:00",meet:"Malga Ciapela, Talstation",level:"black",cap:8,note:"",host:"p3"});
- const add=(x,u,i)=>S.signups[x+"__"+u]={id:x+"__"+u,tour:x,uid:u,at:i};
- ["p1","p4","p5"].forEach((u,i)=>add("d1",u,i));["p2","p6","p7","p8","me"].forEach((u,i)=>add("d2",u,i));["p3","p1","p2","p4","p5","p6","p7","p8"].forEach((u,i)=>add("d3",u,i));
- S.invites["d1__me"]={id:"d1__me",tour:"d1",to:"me",from:"p1",at:1};
+ const add=(x,u,i,o)=>S.signups[x+"__"+u]={id:x+"__"+u,tour:x,uid:u,at:i,status:"accepted",...(o||{})};
+ ["p1","p4","p5"].forEach((u,i)=>add("d1",u,i));["p2","p6","p7","p8",ME].forEach((u,i)=>add("d2",u,i));["p3","p1","p2","p4","p5","p6","p7","p8"].forEach((u,i)=>add("d3",u,i));
+ D("d4",{kind:"ski",title:"Alta Badia Genuss-Skitag",area:"Alta Badia",route:"Gran Risa & Hütten",date:addDays(5),time:"09:00",meet:"Talstation Piz Sorega, St. Kassian",level:"blue",cap:8,note:"Gemütliches Tempo, Mittag auf der Hütte.",host:ME});
+ add("d4",ME,0);add("d4","p5",1,{name:"Chiara",skill:"int",phone:"+39 333 1234567"});
+ add("d4","p3",2,{status:"pending",name:"Sofia",skill:"adv",phone:"+39 347 7654321",msg:"Darf ich mitkommen? Fahre seit 15 Jahren."});
+ add("d4","p8",3,{status:"pending",name:"Thomas",skill:"beg",email:"thomas@example.com",msg:"Erst zweite Saison – ist das ok?"});
+ S.invites["d1__"+ME]={id:"d1__"+ME,tour:"d1",to:ME,from:"p1",at:1};
  const n=Date.now();S.chats.d2={m1:{id:"m1",uid:"p2",text:"Servus! Treffpunkt 6:00 am Parkplatz Pederü. Stirnlampe nicht vergessen.",at:n-7200e3},m2:{id:"m2",uid:"p7",text:"Bin dabei. Kann jemand eine Sonde leihen?",at:n-5400e3},m3:{id:"m3",uid:"p6",text:"Ich hab eine zweite dabei 👍",at:n-3600e3}}}
 function save(){if(!persist)return true;return lsSet(LS_KEY,JSON.stringify(S))}
 const nm=id=>id===ME?(lang==="it"?"Tu":lang==="en"?"You":"Du"):(NAMES[id]||(lang==="it"?"Qualcuno":lang==="en"?"Someone":"Jemand"));
@@ -161,7 +186,13 @@ const pending=new Set();
 async function names(ids){if(mode!=="db"||!user)return;const need=[...new Set(ids)].filter(i=>i&&!NAMES[i]&&!pending.has(i));if(!need.length)return;need.forEach(i=>pending.add(i));
  try{const ps=await user.profiles(need);let ch=false;for(const i of need){const n=ps?.[i]?.name;if(n){NAMES[i]=n;ch=true}}if(ch)render()}catch(e){}}
 const members=x=>Object.values(S.signups).filter(s=>s.tour===x.id).sort((a,b)=>(a.at||0)-(b.at||0));
-function seats(x){const m=members(x),c=Math.min(8,Math.max(2,+x.cap||8));const conf=m.slice(0,c);return{conf,wait:m.slice(c),cap:c,full:m.length>=c,mine:m.find(s=>s.uid===ME),seated:conf.some(s=>s.uid===ME)}}
+const isAcc=s=>!s.status||s.status==="accepted";
+const dn=s=>s.guest?s.guest+" ("+t("guest")+")":(s.name||nm(s.uid));
+function seats(x){const m=members(x),c=Math.min(8,Math.max(2,+x.cap||8));const acc=m.filter(isAcc),conf=acc.slice(0,c),pend=m.filter(s=>s.status==="pending");
+ return{conf,wait:pend,pend,cap:c,full:acc.length>=c,mine:m.find(s=>s.uid===ME),seated:conf.some(s=>s.uid===ME)}}
+const isAdmin=x=>x.host===ME||admin;
+const hostLabel=x=>x.host===ME?(x.hostName||lsGet("otto-me-name")||nm(ME)):(NAMES[x.host]||x.hostName||nm(x.host));
+const orgName=x=>hostLabel(x)+(x.host===ME&&(x.hostName||lsGet("otto-me-name"))?" ("+t("you")+")":"");
 const canChat=x=>x.host===ME||seats(x).seated;
 const fmt=d=>{const x=new Date(d+"T12:00");return isNaN(x)?{d:"?",m:""}:{d:x.getDate(),m:x.toLocaleDateString(LOCALE[lang],{weekday:"short",month:"short"})}};
 const longDate=d=>{const x=new Date(d+"T12:00");return isNaN(x)?d:x.toLocaleDateString(LOCALE[lang],{weekday:"long",day:"numeric",month:"long",year:"numeric"})};
@@ -194,6 +225,7 @@ function renderPlan(){const k=F.kind;
  $("#plan").innerHTML=`<div><h2>${esc(t(k==="tour"?"plan_tour":"plan_ski"))}</h2><p class="meta" style="margin:8px 0 18px">${esc(t("plan_p"))}</p>
  <form id="form" novalidate>
   <div class="seg" role="group" aria-label="${esc(t("l_kind"))}">${["ski","tour"].map(x=>`<button type="button" data-act="kind" data-k="${x}" aria-pressed="${k===x}">${esc(t(x==="tour"?"kind_tour":"kind_ski"))}</button>`).join("")}</div>
+  <label>${esc(t("l_hostname"))}<input data-f="hostName" maxlength="40" autocomplete="name" value="${esc(F.hostName)}"></label>
   <label>${esc(t("l_title"))}<input data-f="title" maxlength="70" placeholder="${esc(t("ph_title"))}" value="${esc(F.title)}"></label>
   <div class="two"><label>${esc(t("l_area"))}<select data-f="area">${AREAS.map(a=>`<option value="${esc(a[0])}" ${a[0]===F.area?"selected":""}>${esc(areaName(a[0]))}</option>`).join("")}</select></label>
   <label>${esc(t("l_route"))}<input data-f="route" maxlength="80" placeholder="${esc(t("ph_route"))}" value="${esc(F.route)}"></label></div>
@@ -208,14 +240,15 @@ function renderPlan(){const k=F.kind;
  </form></div><aside class="preview"><p class="meta" style="margin:0 0 8px">${esc(t("preview"))}</p><div id="pv"></div></aside>`;
  $("#form").oninput=e=>{const f=e.target.dataset.f;if(f){F[f]=e.target.value;renderPreview()}};
  $("#form").onsubmit=create;renderPreview()}
-function draft(){return{id:"preview",kind:F.kind,title:F.title.trim()||t(F.kind==="tour"?"def_tour":"def_ski"),area:F.area,route:F.route.trim(),date:F.date,time:F.time,meet:F.meet.trim(),level:F.level,cap:F.cap,hm:F.kind==="tour"?(+F.hm||0):0,note:F.note.trim(),host:ME}}
+function draft(){return{id:"preview",kind:F.kind,title:F.title.trim()||t(F.kind==="tour"?"def_tour":"def_ski"),area:F.area,route:F.route.trim(),date:F.date,time:F.time,meet:F.meet.trim(),level:F.level,cap:F.cap,hm:F.kind==="tour"?(+F.hm||0):0,note:F.note.trim(),host:ME,hostName:F.hostName.trim().slice(0,40)}}
 function renderPreview(){const pv=$("#pv");if(!pv)return;S.signups.__pv={id:"__pv",tour:"preview",uid:ME,at:0};pv.innerHTML=cardHTML(draft(),true);delete S.signups.__pv}
 async function create(e){e.preventDefault();const d=draft();
+ if(!F.hostName.trim()){$("#ferr").textContent=t("err_name");$('[data-f=hostName]').focus();return}
  if(!F.title.trim()){$("#ferr").textContent=t("err_title");$('[data-f=title]').focus();return}
  if(!d.date||d.date<today){$("#ferr").textContent=t("err_date");return}
  if(readOnly){toast(t("t_ro"));return}$("#ferr").textContent="";$("#fsub").disabled=true;
  const id="t"+uid();const{id:_,...body}=d;
- const ok=await put("tours",id,{...body,at:Date.now()});if(ok!==false)await put("signups",id+"__"+ME,{tour:id,uid:ME,guest:null,by:ME,at:Date.now()});
+ lsSet("otto-me-name",d.hostName);if(!SF.name)SF.name=d.hostName;const ok=await put("tours",id,{...body,at:Date.now()});if(ok!==false)await put("signups",id+"__"+ME,{tour:id,uid:ME,guest:null,name:d.hostName,status:"accepted",by:ME,at:Date.now()});
  Object.assign(F,{title:"",route:"",meet:"",note:"",hm:"",cap:8,date:addDays(7),time:"08:30"});renderPlan();
  show("list");toast(t("t_created"));setTimeout(()=>openModal(id),250)}
 function prefill(s){Object.assign(F,{kind:s.k,title:s.t[LI()],area:AREAS[s.a][0],route:s.r[LI()],level:s.lv,time:s.k==="tour"?(s.p==="night"?"18:00":"07:00"):"08:30"});renderPlan();show("plan")}
@@ -228,27 +261,37 @@ function cardHTML(x,preview){const s=seats(x),f=fmt(x.date),past=x.date<today;
  <div class="cbody"><div class="date"><b>${esc(f.d)}</b><span>${esc(f.m)}</span></div><h3>${esc(x.title)}</h3>
  <div class="meta">${esc(areaName(x.area))}${x.route?" · "+esc(x.route):""}</div>
  <div class="row" style="gap:12px"><span class="lvl"><i style="background:${LVCOL[x.level]||LVCOL.blue}"></i>${esc(lvlLabel(x.kind,x.level))}</span><span class="meta">${esc(x.time||"")}${x.hm?" · ↑ "+esc(x.hm)+" m":""}</span></div>
- <div class="seatsrow"><div class="seats">${dots}</div><span class="free">${s.full?(s.wait.length?esc(t("wait_n",s.wait.length)):esc(t("booked"))):esc(t("free_n",s.cap-s.conf.length,s.cap))}</span></div></div></article>`}
+ <div class="meta" style="grid-column:2">${esc(t("org"))}: <b style="color:var(--ink)">${esc(orgName(x))}</b></div>
+ <div class="seatsrow"><div class="seats">${dots}</div><span class="free">${s.full?esc(t("booked")):esc(t("free_n",s.cap-s.conf.length,s.cap))}</span>${!preview&&isAdmin(x)&&s.pend.length?`<span class="pill" style="margin:0;padding:0 9px">${esc(t("req_n",s.pend.length))}</span>`:s.mine&&s.mine.status==="pending"?`<span class="meta">${esc(t("st_badge_p"))}</span>`:""}</div></div></article>`}
 function render(){
  const all=Object.values(S.tours).sort((a,b)=>((a.date<today)-(b.date<today))||String(a.date).localeCompare(b.date));
  const list=all.filter(x=>{const s=seats(x);return filter==="all"||(filter==="free"?!s.full&&x.date>=today:filter==="mine"?(s.mine||x.host===ME):x.kind===filter)});
  $("#grid").innerHTML=list.length?list.map(x=>cardHTML(x)).join(""):`<div class="empty" style="grid-column:1/-1"><h3 style="color:var(--ink);margin-bottom:6px">${esc(t(all.length?"empty_t2":"empty_t"))}</h3><p style="margin:0 0 14px">${esc(t("empty_p"))}</p><button class="btn b-rose" data-act="goplan">${esc(t("empty_btn"))}</button></div>`;
  $("#mode").innerHTML=esc(t(modeKey))+(mode==="local"&&persist?` <button class="btn b-soft" data-act="reset" style="min-height:36px;margin-left:8px">${esc(t("reset"))}</button>`:"");
  const inv=Object.values(S.invites).filter(i=>i.to===ME&&S.tours[i.tour]);
- const ic=$("#invc");if(ic){ic.hidden=!inv.length;ic.textContent=inv.length}
- $("#invlist").innerHTML=inv.length?inv.map(i=>{const x=S.tours[i.tour],s=seats(x);return `<div class="invc"><div class="t">${esc(t("inv_from",nm(i.from)))} <b>${esc(x.title)}</b><div class="meta">${esc(longDate(x.date))} · ${esc(areaName(x.area))} · ${s.full?esc(t("booked")):esc(t("free_n",s.cap-s.conf.length,s.cap))}</div></div>
-  <div class="row"><button class="btn b-soft" data-act="open" data-id="${esc(x.id)}">${esc(t("inv_view"))}</button><button class="btn b-rose" data-act="acc" data-id="${esc(i.id)}" ${readOnly||s.mine?"disabled":""}>${esc(t(s.mine?"inv_already":s.full?"inv_wait":"inv_acc"))}</button><button class="btn b-ghost" data-act="dec" data-id="${esc(i.id)}" ${readOnly?"disabled":""}>${esc(t("inv_dec"))}</button></div></div>`}).join(""):`<div class="empty">${esc(t("inv_empty"))}</div>`;
+ const reqs=[];all.forEach(x=>{if(x.host===ME)seats(x).pend.forEach(r=>reqs.push([r,x]))});
+ const ic=$("#invc");if(ic){ic.hidden=!(inv.length+reqs.length);ic.textContent=inv.length+reqs.length}
+ const reqH=reqs.length?`<h3>${esc(t("inv_req_t"))}</h3>`+reqs.map(([r,x])=>{const full=seats(x).full;return `<div class="invc"><div class="t"><b>${esc(dn(r))}</b> → ${esc(x.title)}<div class="meta">${esc(longDate(x.date))} · ${reqLine(r,x)}</div>${r.msg?`<div style="margin-top:4px">„${esc(r.msg)}“</div>`:""}</div>
+  <div class="row"><button class="btn b-soft" data-act="open" data-id="${esc(x.id)}">${esc(t("inv_view"))}</button><button class="btn b-rose" data-act="accept" data-id="${esc(r.id)}" ${full||readOnly?"disabled":""}>${esc(t("accept"))}</button><button class="btn b-ghost" data-act="decline" data-id="${esc(r.id)}" ${readOnly?"disabled":""}>${esc(t("decline"))}</button></div></div>`}).join("")+(inv.length?`<h3 style="margin-top:10px">${esc(t("inv_inv_t"))}</h3>`:""):"";
+ $("#invlist").innerHTML=(!inv.length&&!reqs.length)?`<div class="empty">${esc(t("inv_empty"))}</div>`:reqH+(inv.length?inv.map(i=>{const x=S.tours[i.tour],s=seats(x);return `<div class="invc"><div class="t">${esc(t("inv_from",nm(i.from)))} <b>${esc(x.title)}</b><div class="meta">${esc(longDate(x.date))} · ${esc(areaName(x.area))} · ${s.full?esc(t("booked")):esc(t("free_n",s.cap-s.conf.length,s.cap))}</div></div>
+  <div class="row"><button class="btn b-soft" data-act="open" data-id="${esc(x.id)}">${esc(t("inv_view"))}</button><button class="btn b-rose" data-act="acc" data-id="${esc(i.id)}" ${readOnly||s.mine?"disabled":""}>${esc(t(s.mine?"inv_already":s.full?"req_btn_full":"inv_acc"))}</button><button class="btn b-ghost" data-act="dec" data-id="${esc(i.id)}" ${readOnly?"disabled":""}>${esc(t("inv_dec"))}</button></div></div>`}).join(""):"");
  if(openId)renderModal();renderPreview();
  const ids=[];all.forEach(x=>{ids.push(x.host);members(x).forEach(m=>ids.push(m.uid))});Object.values(S.invites).forEach(i=>ids.push(i.from,i.to));names(ids)}
 
 /* ---------- Einladungslink & Kalender ---------- */
 const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const b64d=s=>decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/"))));
-const SAFE=["kind","title","area","route","date","time","meet","level","cap","hm","note","host"];
+const SAFE=["kind","title","area","route","date","time","meet","level","cap","hm","note","host","hostName"];
 function inviteLink(x){if(mode==="db")return ARTIFACT_URL+"#t-"+x.id;
- const o={id:x.id};SAFE.forEach(k=>{if(x[k]!==undefined&&x[k]!=="")o[k]=x[k]});o.hostName=nm(x.host)===nm(ME)?"":(NAMES[x.host]||"");
+ const o={id:x.id};SAFE.forEach(k=>{if(x[k]!==undefined&&x[k]!=="")o[k]=x[k]});o.hostName=x.host===ME?(lsGet("otto-me-name")||""):(NAMES[x.host]||"");
  return location.origin+location.pathname+"#j-"+b64e(JSON.stringify(o))}
 function shareText(x){return t("share_text",x.title,longDate(x.date)+(x.time?", "+x.time:""),areaName(x.area),x.meet?(t("m_meet")+": "+x.meet):"",inviteLink(x)).replace(/\n\n/g,"\n")}
+const RQF=["tour","uid","name","phone","email","skill","gear","msg","at"];
+function reqLink(m){const o={};RQF.forEach(k=>{if(m[k]!==undefined&&m[k]!=="")o[k]=m[k]});return location.origin+location.pathname+"#r-"+b64e(JSON.stringify(o))}
+function importRequest(h){try{const o=JSON.parse(b64d(h.slice(3)));const x=o&&S.tours[o.tour];if(!x||x.host!==ME){toast(t("t_req_foreign"));return null}
+ if(typeof o.uid!=="string"||!/^[A-Za-z0-9_-]{1,40}$/.test(o.uid))return null;const id=x.id+"__"+o.uid;
+ if(!S.signups[id]){const r={id,tour:x.id,uid:o.uid,status:"pending",at:+o.at||Date.now()};["name","phone","email","skill","msg"].forEach(k=>{if(o[k])r[k]=String(o[k]).slice(0,300)});r.gear=!!o.gear;S.signups[id]=r;save()}
+ toast(t("t_req_in",S.signups[id].name||"?"));return x.id}catch(e){return null}}
 function importFromHash(){const h=location.hash;if(!h.startsWith("#j-"))return null;
  try{const o=JSON.parse(b64d(h.slice(3)));if(!o||typeof o.id!=="string"||!/^[A-Za-z0-9_-]{1,40}$/.test(o.id))return null;
   if(!S.tours[o.id]){const c={id:o.id,imported:true,at:Date.now()};SAFE.forEach(k=>{if(o[k]!==undefined)c[k]=typeof o[k]==="number"?o[k]:String(o[k]).slice(0,500)});
@@ -275,22 +318,23 @@ function renderModal(){const x=S.tours[openId];if(!x){closeModal();return}
  const s=seats(x),host=x.host===ME||admin;
  $("#modal").innerHTML=`<div class="mhead">${scene(hash(x.area+x.id),palOf(x),800,220,true)}<button class="x" data-act="close" aria-label="${esc(t("close"))}">×</button><h2 id="mt">${esc(x.title)}</h2>${s.full?'<span class="stamp" style="bottom:auto;top:66px;right:16px">SOLD OUT</span>':""}</div>
  <div class="mtabs" role="tablist">${["info","chat","photos"].map(k=>`<button role="tab" data-act="mtab" data-k="${k}" aria-selected="${mtab===k}">${esc(t("tab_"+k))}${k==="chat"&&canChat(x)?` · ${msgs(x.id).length}`:""}</button>`).join("")}</div>
- <div class="mbody">${mtab==="chat"?chatHTML(x):mtab==="photos"?photosHTML(x):infoHTML(x,s,host)}</div>`;
+ <div class="mbody">${signupFor===x.id?signupHTML(x):mtab==="chat"?chatHTML(x):mtab==="photos"?photosHTML(x):infoHTML(x,s,host)}</div>`;
  if(mtab==="chat"){paintChat(true);const mi=$("#msgin");if(mi&&keep.msg)mi.value=keep.msg}
  if($("#q")&&keep.q)$("#q").value=keep.q;if($("#gname")&&keep.g)$("#gname").value=keep.g;
  if(keep.focus&&document.getElementById(keep.focus))document.getElementById(keep.focus).focus();
- bindModal(x);ensureChat(x)}
+ bindModal(x);ensureChat(x);
+ const sf=$("#sform");if(sf){sf.oninput=sf.onchange=e=>{const k=e.target.dataset.s;if(k)SF[k]=e.target.type==="checkbox"?e.target.checked:e.target.value};sf.onsubmit=e=>{e.preventDefault();submitSignup(x)}}}
 function infoHTML(x,s,host){
- const seatH=Array.from({length:s.cap},(_,i)=>{const m=s.conf[i];if(!m)return `<div class="seat"><span class="meta">${esc(t("m_free",i+1))}</span></div>`;const n=m.guest?m.guest+" ("+t("guest")+")":nm(m.uid);
-  return `<div class="seat on${m.uid===ME?" me":""}"><span class="av">${esc(n.slice(0,1).toUpperCase())}</span><span title="${esc(n)}">${esc(n)}${m.uid===x.host?" ★":""}</span>${host&&m.uid!==x.host&&!readOnly?`<button class="rm" data-act="rm" data-id="${esc(m.id)}" aria-label="×">×</button>`:""}</div>`}).join("");
+ const seatH=Array.from({length:s.cap},(_,i)=>{const m=s.conf[i];if(!m)return `<div class="seat"><span class="meta">${esc(t("m_free",i+1))}</span></div>`;const n=dn(m);
+  return `<div class="seat on${m.uid===ME?" me":""}"><span class="av">${esc(n.slice(0,1).toUpperCase())}</span><span title="${esc(n)}">${esc(n)}${m.uid===x.host?`<small class="org">★ ${esc(t("org"))}</small>`:""}</span>${host&&m.uid!==x.host&&!readOnly?`<button class="rm" data-act="rm" data-id="${esc(m.id)}" aria-label="×">×</button>`:""}</div>`}).join("");
  const invited=Object.values(S.invites).filter(i=>i.tour===x.id),link=inviteLink(x),canShare=!window.claude&&navigator.share;
  return `<div class="facts"><div><small>${esc(t("m_when"))}</small><b>${esc(longDate(x.date))}</b>${x.time?` · ${esc(x.time)}`:""}</div><div><small>${esc(t(x.kind==="tour"?"m_area_tour":"m_area_ski"))}</small><b>${esc(areaName(x.area))}</b>${x.route?`<br>${esc(x.route)}`:""}</div>
-  <div><small>${esc(t("m_meet"))}</small><b>${esc(x.meet||t("m_meet_tbd"))}</b></div><div><small>${esc(t("m_level"))}</small><span class="lvl"><i style="background:${LVCOL[x.level]||LVCOL.blue}"></i>${esc(lvlLabel(x.kind,x.level))}</span>${x.hm?`<br>↑ ${esc(x.hm)} m`:""}</div></div>
+  <div><small>${esc(t("m_meet"))}</small><b>${esc(x.meet||t("m_meet_tbd"))}</b></div><div><small>${esc(t("org"))}</small><b>${esc(orgName(x))}</b></div><div><small>${esc(t("m_level"))}</small><span class="lvl"><i style="background:${LVCOL[x.level]||LVCOL.blue}"></i>${esc(lvlLabel(x.kind,x.level))}</span>${x.hm?`<br>↑ ${esc(x.hm)} m`:""}</div></div>
   ${x.note?`<p style="margin:0;white-space:pre-line">${esc(x.note)}</p>`:""}
   ${x.kind==="tour"?`<div class="warn">${esc(t("warn_tour"))} <a href="https://lawinen.report" target="_blank" rel="noopener">lawinen.report</a></div>`:""}
-  <div><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3>${esc(t("m_gondola"))} · ${s.conf.length}/${s.cap}</h3><span class="meta">${esc(x.host===ME?t("m_by_me"):t("m_by",nm(x.host)))}${x.demo?" · "+esc(t("demo")):""}</span></div><div class="big8">${seatH}</div>
-  ${s.wait.length?`<p class="meta" style="margin:10px 0 0">${esc(t("m_wait"))} ${s.wait.map(w=>esc(w.guest||nm(w.uid))).join(", ")}</p>`:""}</div>
-  <div class="row">${x.host===ME?"":s.mine?`<button class="btn b-ink" data-act="leave" ${readOnly?"disabled":""}>${esc(t(s.seated?"leave":"leave_wait"))}</button>`:`<button class="btn b-rose" data-act="join" ${readOnly?"disabled":""}>${esc(s.full?t("join_wait"):t("join",s.conf.length+1))}</button>`}
+  <div><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3>${esc(t("m_gondola"))} · ${s.conf.length}/${s.cap}</h3><span class="meta">${x.demo?esc(t("demo")):""}</span></div><div class="big8">${seatH}</div>
+  </div>${statusHTML(x,s)}${isAdmin(x)?adminHTML(x,s):""}
+  <div class="row">
    ${host&&!readOnly?`<button class="btn b-ghost" data-act="del" style="margin-left:auto">${esc(t("del_group"))}</button>`:""}</div>
   <div class="row" id="delask" hidden><span>${esc(t("del_q"))}</span><button class="btn b-rose" data-act="delyes">${esc(t("del_yes"))}</button><button class="btn b-soft" data-act="delno">${esc(t("cancel"))}</button></div>
   <div class="box"><h3>${esc(t("cal_t"))}</h3><div class="row"><button class="btn b-soft" data-act="ics">📅 ${esc(t("cal_ics"))}</button><a class="btn b-soft" href="${esc(googleCal(x))}" target="_blank" rel="noopener">${esc(t("cal_google"))}</a></div></div>
@@ -300,7 +344,44 @@ function infoHTML(x,s,host){
    <p class="meta" style="margin:0">${esc(t(mode==="db"?"link_note_db":"link_note_local"))}</p>
    ${mode==="db"||!persist?`<div class="row"><input id="q" placeholder="${esc(t("search_ph"))}" style="flex:1 1 200px" autocomplete="off"><span class="meta">${invited.length?esc(t("invited"))+" "+invited.map(i=>esc(nm(i.to))).join(", "):""}</span></div><div class="hits" id="hits"></div>`:""}
    ${host&&!readOnly?`<form id="gform" class="row" style="gap:8px"><input id="gname" maxlength="40" placeholder="${esc(t("guest_ph"))}" style="flex:1 1 200px"><button class="btn b-soft" ${s.full?"disabled":""}>${esc(t("guest_btn"))}</button></form>`:""}</div>`}
-function chatHTML(x){if(!canChat(x)){const s=seats(x);return `<div class="locked"><p style="margin:0 0 14px">${esc(t(s.mine?"chat_wait":"chat_locked"))}</p>${s.mine?"":`<button class="btn b-rose" data-act="join" ${readOnly?"disabled":""}>${esc(s.full?t("join_wait"):t("join",s.conf.length+1))}</button>`}</div>`}
+function statusHTML(x,s){const m=s.mine;
+ if(x.host===ME)return `<div class="row"><span class="pill" style="margin:0;padding:0 10px;height:28px;background:var(--ice);color:var(--bg)">Admin</span><b>${esc(t("st_admin"))}</b></div>`;
+ if(!m)return `<div class="row"><button class="btn b-rose" data-act="join" ${readOnly?"disabled":""}>${esc(t(s.full?"req_btn_full":"req_btn"))}</button></div>`;
+ if(m.status==="pending")return `<div class="warn row" style="justify-content:space-between"><span>⏳ ${esc(t("st_pending",hostLabel(x)))}</span><button class="btn b-soft" data-act="leave" ${readOnly?"disabled":""}>${esc(t("withdraw"))}</button></div>`+(mode==="local"?`<div class="box"><b>${esc(t("req_send_host"))}</b><div class="row"><a class="btn b-wa" href="https://wa.me/?text=${esc(encodeURIComponent(t("req_wa",x.title,reqLink(m))))}" target="_blank" rel="noopener">WhatsApp</a><button class="btn b-soft" data-act="copyreq">${esc(t("copy_link"))}</button></div></div>`:"");
+ if(m.status==="declined")return `<div class="warn row" style="justify-content:space-between"><span>${esc(t("st_declined"))}</span><button class="btn b-soft" data-act="leave">${esc(t("remove"))}</button></div>`;
+ return `<div class="row" style="justify-content:space-between"><b>✅ ${esc(t("st_in"))}</b><button class="btn b-ink" data-act="leave" ${readOnly?"disabled":""}>${esc(t("leave"))}</button></div>`}
+const SKL={beg:"sk_beg",int:"sk_int",adv:"sk_adv"};
+function reqLine(r,x){return [r.skill&&SKL[r.skill]?t(SKL[r.skill]):"",x.kind==="tour"?(r.gear?"LVS ✓":"LVS ✗"):"",r.phone||"",r.email||""].filter(Boolean).map(esc).join(" · ")}
+function adminHTML(x,s){const acc=s.conf.filter(m=>!m.guest&&m.uid!==x.host);
+ return `<div class="box" style="border-color:var(--ice)"><h3>${esc(t("adm_t"))} · ${s.pend.length}</h3>
+ ${s.pend.length?s.pend.map(r=>`<div class="invc" style="padding:12px"><div class="t"><b>${esc(dn(r))}</b><div class="meta">${reqLine(r,x)}</div>${r.msg?`<div style="margin-top:4px;white-space:pre-line">„${esc(r.msg)}“</div>`:""}</div>
+  <div class="row"><button class="btn b-rose" data-act="accept" data-id="${esc(r.id)}" ${s.full||readOnly?"disabled":""} title="${s.full?esc(t("adm_full")):""}">${esc(t("accept"))}</button><button class="btn b-ghost" data-act="decline" data-id="${esc(r.id)}" ${readOnly?"disabled":""}>${esc(t("decline"))}</button></div></div>`).join("")+(s.full?`<p class="meta" style="margin:0">${esc(t("adm_full"))}</p>`:""):`<p class="meta" style="margin:0">${esc(t("adm_none"))}</p>`}
+ ${acc.length?`<details><summary style="cursor:pointer;font-weight:700;min-height:32px">${esc(t("adm_list"))} · ${acc.length}</summary><div style="display:grid;gap:6px;margin-top:8px">${acc.map(m=>`<div><b>${esc(dn(m))}</b> <span class="meta">${reqLine(m,x)}</span></div>`).join("")}</div></details>`:""}</div>`}
+let signupFor=null,invitedFlag=false;const SF={name:lsGet("otto-me-name")||"",phone:lsGet("otto-me-phone")||"",email:lsGet("otto-me-email")||"",skill:"int",gear:false,msg:""};
+function signupHTML(x){const s=seats(x);
+ return `<div class="box" style="border:2px solid var(--rose)"><h3>${esc(t(invitedFlag?"req_invited":"req_title"))}</h3><p class="meta" style="margin:0">${esc(t("req_p",hostLabel(x)))}</p>
+ ${s.full?`<p class="warn" style="margin:0">${esc(t("booked"))} · ${esc(t("req_btn_full"))}</p>`:""}
+ <form id="sform" novalidate style="gap:12px">
+  <label>${esc(t("l_name"))}<input id="sf-name" data-s="name" maxlength="40" autocomplete="name" value="${esc(SF.name)}"></label>
+  <div class="two"><label>${esc(t("l_phone"))}<input data-s="phone" type="tel" maxlength="30" autocomplete="tel" value="${esc(SF.phone)}"></label><label>${esc(t("l_email"))}<input data-s="email" type="email" maxlength="60" autocomplete="email" value="${esc(SF.email)}"></label></div>
+  <label>${esc(t("l_skill"))}<select data-s="skill">${Object.keys(SKL).map(k=>`<option value="${k}" ${SF.skill===k?"selected":""}>${esc(t(SKL[k]))}</option>`).join("")}</select></label>
+  ${x.kind==="tour"?`<label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" data-s="gear" style="width:22px;min-height:22px" ${SF.gear?"checked":""}>${esc(t("l_gear"))}</label>`:""}
+  <label>${esc(t("l_msg"))}<textarea data-s="msg" maxlength="300">${esc(SF.msg)}</textarea></label>
+  <p class="meta" style="margin:0">${esc(t("req_vis"))}</p>
+  <div class="row"><button class="btn b-rose" type="submit">${esc(t("req_send"))}</button><button class="btn b-soft" type="button" data-act="sback">${esc(t("back"))}</button><span class="meta" id="serr"></span></div>
+ </form></div>`}
+async function submitSignup(x){const name=SF.name.trim().slice(0,40);
+ if(!name){$("#serr").textContent=t("err_name");$("#sf-name").focus();return}
+ if(x.kind==="tour"&&!SF.gear){$("#serr").textContent=t("err_gear");return}
+ if(readOnly){toast(t("t_ro"));return}
+ lsSet("otto-me-name",name);lsSet("otto-me-phone",SF.phone);lsSet("otto-me-email",SF.email);
+ const ok=await put("signups",x.id+"__"+ME,{tour:x.id,uid:ME,guest:null,name,phone:SF.phone.trim().slice(0,30),email:SF.email.trim().slice(0,60),skill:SF.skill,gear:!!SF.gear,msg:SF.msg.trim().slice(0,300),status:x.host===ME?"accepted":"pending",by:ME,at:Date.now()});
+ if(ok===false)return;const inv=S.invites[x.id+"__"+ME];if(inv)await del("invites",inv.id);
+ SF.msg="";signupFor=null;invitedFlag=false;mtab="info";renderModal();toast(t("t_requested"))}
+async function decide(id,status){const sg=S.signups[id],x=sg&&S.tours[sg.tour];if(!sg||!x||!isAdmin(x))return;
+ if(status==="accepted"&&seats(x).full){toast(t("adm_full"));return}
+ const{id:_,...b}=sg;await put("signups",id,{...b,status,decidedAt:Date.now()});toast(t(status==="accepted"?"t_accepted":"t_declined_req",dn(sg)))}
+function chatHTML(x){if(!canChat(x)){const s=seats(x);return `<div class="locked"><p style="margin:0 0 14px">${esc(t(!s.mine?"chat_locked":s.mine.status==="declined"?"st_declined":"chat_wait"))}</p>${s.mine?"":`<button class="btn b-rose" data-act="join" ${readOnly?"disabled":""}>${esc(t(s.full?"req_btn_full":"req_btn"))}</button>`}</div>`}
  return `<div class="chat"><div class="msgs" id="msgs" aria-live="polite"></div><div class="compose"><button class="iconbtn" data-act="pick" aria-label="${esc(t("photo"))}" title="${esc(t("photo"))}">📷</button><input type="file" id="file" accept="image/*" hidden><textarea id="msgin" rows="1" maxlength="1000" placeholder="${esc(t("chat_ph"))}"></textarea><button class="btn b-rose" data-act="send">${esc(t("send"))}</button></div></div>`}
 function photosHTML(x){if(!canChat(x))return chatHTML(x);const ph=msgs(x.id).filter(m=>imgSrc(m));
  return `<div class="row" style="justify-content:space-between"><h3>${esc(t("tab_photos"))} · ${ph.length}</h3><button class="btn b-rose" data-act="pick">📷 ${esc(t("photo_up"))}</button><input type="file" id="file" accept="image/*" hidden></div>
@@ -312,10 +393,10 @@ function bindModal(x){
  const fi=$("#file");if(fi)fi.onchange=()=>{const f=fi.files?.[0];fi.value="";if(f)sendPhoto(x,f)}}
 function openModal(id){if(!S.tours[id]){toast(t("t_notfound"));return}openId=id;mtab="info";$("#ov").classList.add("open");document.body.style.overflow="hidden";renderModal();
  if(/^[A-Za-z0-9-]+$/.test(id))try{history.replaceState(null,"","#t-"+id)}catch(e){}}
-function closeModal(){openId=null;$("#ov").classList.remove("open");document.body.style.overflow="";stopChat();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+function closeModal(){openId=null;signupFor=null;invitedFlag=false;$("#ov").classList.remove("open");document.body.style.overflow="";stopChat();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
 async function search(x,qs){const box=$("#hits");if(!box)return;let hits=[];
  if(mode==="db"&&user){try{const r=await user.search(qs);hits=(Array.isArray(r)?r:(r?.results||r?.hits||[])).map(h=>({id:h.id,name:h.name||""}))}catch(e){}}
- else hits=Object.entries(NAMES).filter(([i,n])=>i!=="me"&&n.toLowerCase().includes(qs.toLowerCase())).map(([id,name])=>({id,name}));
+ else hits=Object.entries(NAMES).filter(([i,n])=>i!==ME&&i!=="__self"&&n.toLowerCase().includes(qs.toLowerCase())).map(([id,name])=>({id,name}));
  hits.forEach(h=>{if(h.name)NAMES[h.id]=h.name});hits=hits.filter(h=>h.id&&h.id!==ME).slice(0,6);
  box.innerHTML=hits.length?hits.map(h=>{const inG=members(x).some(m=>m.uid===h.id),inv=S.invites[x.id+"__"+h.id];
   return `<div class="hit"><span class="av">${esc((h.name||"?").slice(0,1).toUpperCase())}</span><span>${esc(h.name||nm(h.id))}</span><button class="btn b-soft" data-act="invite" data-id="${esc(h.id)}" ${inG||inv||readOnly?"disabled":""}>${esc(t(inG?"in_group":inv?"inv_sent":"invite_btn"))}</button></div>`}).join(""):`<p class="meta" style="margin:0">${esc(t(mode==="db"?"nobody_db":"nobody"))}</p>`}
@@ -353,8 +434,7 @@ async function del(col,id){if(mode!=="db"){delete S[col][id];save();render();ret
  try{await db.collection(col).doc(id).delete()}catch(e){fail(e)}}
 async function delMsg(x,id){if(mode==="db"){try{await db.collection(CPATH(x.id)).doc(id).delete()}catch(e){fail(e)}}else{delete (S.chats[x.id]||{})[id];save();paintChat();if(mtab==="photos")renderModal()}}
 function fail(e){if(e?.code==="invalid_argument"){readOnly=true;toast(t("t_ro"));render()}else if(e?.code==="quota_exceeded")toast(t("t_quota"));else toast(t("t_fail"))}
-async function join(id){const x=S.tours[id];if(!x)return;const s=seats(x);if(s.mine)return;
- await put("signups",id+"__"+ME,{tour:id,uid:ME,guest:null,by:ME,at:Date.now()});const inv=S.invites[id+"__"+ME];if(inv)await del("invites",inv.id);toast(t(s.full?"t_wait":"t_joined"))}
+function join(id){const x=S.tours[id];if(!x||seats(x).mine)return;if(!SF.name&&mode==="db"&&NAMES["__self"])SF.name=NAMES["__self"];if(openId!==id)openModal(id);signupFor=id;renderModal();setTimeout(()=>$("#sf-name")?.focus(),50)}
 let tt;function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("show"),2800)}
 async function copy(text,okMsg){try{await navigator.clipboard.writeText(text);toast(okMsg)}catch(e){const i=$("#linkin");if(i){i.focus();i.select()}toast(t("t_copyfail"))}}
 
@@ -376,7 +456,10 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-act]");if
  case"prev":case"next":{const sc=$("#scroller"),w=sc.querySelector(".slide").getBoundingClientRect().width+18;sc.scrollTo({left:sc.scrollLeft+(a==="next"?w:-w),behavior:"smooth"});break}
  case"reset":try{localStorage.removeItem(LS_KEY)}catch(_){}S.tours={};S.signups={};S.invites={};S.chats={};demo();save();render();toast(t("t_reset"));break;
  case"close":closeModal();break;
- case"mtab":mtab=el.dataset.k;renderModal();break;
+ case"mtab":mtab=el.dataset.k;signupFor=null;renderModal();break;
+ case"sback":signupFor=null;invitedFlag=false;renderModal();break;
+ case"accept":decide(el.dataset.id,"accepted");break;
+ case"decline":decide(el.dataset.id,"declined");break;
  case"join":if(x)join(x.id);break;
  case"leave":if(x){const m=seats(x).mine;if(m)del("signups",m.id).then(()=>toast(t("t_left")))}break;
  case"del":$("#delask").hidden=false;break;
@@ -386,6 +469,7 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-act]");if
    await del("tours",id);toast(t("t_deleted"))})()}break;
  case"rm":del("signups",el.dataset.id);break;
  case"invite":if(x){el.disabled=true;put("invites",x.id+"__"+el.dataset.id,{tour:x.id,to:el.dataset.id,from:ME,at:Date.now()}).then(()=>{toast(t("t_invited"));search(x,$("#q")?.value.trim()||"")})}break;
+ case"copyreq":if(x){const m=seats(x).mine;if(m)copy(reqLink(m),t("t_copied"))}break;
  case"copylink":if(x)copy(inviteLink(x),t("t_copied"));break;
  case"share":if(x&&navigator.share)navigator.share({title:x.title,text:shareText(x)}).catch(()=>{});break;
  case"ics":if(x)saveIcs(x);break;
@@ -398,12 +482,15 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#lb").classLi
  if(e.target.id==="scroller"){if(e.key==="ArrowRight")$('[data-act=next]').click();if(e.key==="ArrowLeft")$('[data-act=prev]').click()}});
 $("#ov").addEventListener("click",e=>{if(e.target.id==="ov")closeModal()});
 $("#lb").addEventListener("click",e=>{if(e.target.tagName!=="IMG")$("#lb").classList.remove("open")});
-function routeHash(){if(pendingHash.startsWith("#j-")){const id=importFromHash();pendingHash="";if(id){render();openModal(id);toast(t("t_imported"))}return}
- const m=pendingHash.match(/^#t-([A-Za-z0-9-]+)/);if(m&&S.tours[m[1]]){pendingHash="";openModal(m[1])}}
+function invitePrompt(id){const x=S.tours[id];if(!x)return;openModal(id);if(x.host!==ME&&!seats(x).mine){invitedFlag=true;join(id)}}
+function routeHash(){if(pendingHash.startsWith("#r-")){const id=importRequest(pendingHash);pendingHash="";if(id){render();openModal(id)}return}
+ if(pendingHash.startsWith("#j-")){const id=importFromHash();pendingHash="";if(id){render();invitePrompt(id)}return}
+ const m=pendingHash.match(/^#t-([A-Za-z0-9-]+)/);if(m&&S.tours[m[1]]){pendingHash="";invitePrompt(m[1])}}
 
+addEventListener("hashchange",()=>{const h=location.hash;if(/^#(j|r|t)-/.test(h)&&!(openId&&h==="#t-"+openId)){pendingHash=h;routeHash()}});
 /* ---------- Start ---------- */
 renderShell();
-function startLocal(){let saved=null;try{saved=JSON.parse(lsGet(LS_KEY)||"null")}catch(e){}
+function startLocal(){let did=lsGet("otto-device-id");if(!did){did="u"+uid();lsSet("otto-device-id",did)}ME=did;NAMES[ME]="Du";let saved=null;try{let raw=lsGet(LS_KEY);if(raw&&raw.includes('"me"'))raw=raw.split('"me"').join(JSON.stringify(did)).split('__me"').join("__"+did+'"');saved=JSON.parse(raw||"null")}catch(e){}
  if(saved&&saved.tours){S.tours=saved.tours||{};S.signups=saved.signups||{};S.invites=saved.invites||{};S.chats=saved.chats||{}}else demo();
  persist=true;mode="local";modeKey="mode_local";render();routeHash()}
 if(!window.claude){startLocal();
@@ -412,6 +499,7 @@ else (async()=>{try{[db,user]=await Promise.all([claude.use("db"),claude.use("us
  if(!db){startLocal();persist=false;modeKey="mode_local";render();return}
  try{[assets,downloads]=await Promise.all([claude.use("assets"),claude.use("downloads")])}catch(e){}
  mode="db";try{ME=(await user?.id())||"anon";admin=!!(await user?.canEdit())||!!(await user?.isOwner());if((await user?.can?.("data.write"))===false)readOnly=true}catch(e){}
+ try{const ps=await user.profiles([ME]);const n=ps?.[ME]?.name;if(n){NAMES.__self=n;if(!SF.name)SF.name=n;if(!F.hostName){F.hostName=n;renderPlan()}}}catch(e){}
  modeKey="mode_live";render();
  const timer=setTimeout(()=>{modeKey="mode_slow";render()},10000);const got={};
  for(const col of ["tours","signups","invites"])db.collection(col).onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{m[d.id]={...d.data(),id:d.id}});S[col]=m;
