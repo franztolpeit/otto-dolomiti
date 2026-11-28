@@ -187,7 +187,7 @@ async function names(ids){if(mode!=="db"||!user)return;const need=[...new Set(id
  try{const ps=await user.profiles(need);let ch=false;for(const i of need){const n=ps?.[i]?.name;if(n){NAMES[i]=n;ch=true}}if(ch)render()}catch(e){}}
 const members=x=>Object.values(S.signups).filter(s=>s.tour===x.id).sort((a,b)=>(a.at||0)-(b.at||0));
 const isAcc=s=>!s.status||s.status==="accepted";
-const dn=s=>s.guest?s.guest+" ("+t("guest")+")":(s.name||nm(s.uid));
+const dn=s=>{if(s.guest)return s.guest+" ("+t("guest")+")";if(s.name)return s.name;const x=S.tours[s.tour];if(x&&s.uid===x.host&&x.host!==ME&&x.hostName)return x.hostName;return nm(s.uid)};
 function seats(x){const m=members(x),c=Math.min(8,Math.max(2,+x.cap||8));const acc=m.filter(isAcc),conf=acc.slice(0,c),pend=m.filter(s=>s.status==="pending");
  return{conf,wait:pend,pend,cap:c,full:acc.length>=c,mine:m.find(s=>s.uid===ME),seated:conf.some(s=>s.uid===ME)}}
 const isAdmin=x=>x.host===ME||admin;
@@ -296,7 +296,7 @@ function importFromHash(){const h=location.hash;if(!h.startsWith("#j-"))return n
  try{const o=JSON.parse(b64d(h.slice(3)));if(!o||typeof o.id!=="string"||!/^[A-Za-z0-9_-]{1,40}$/.test(o.id))return null;
   if(!S.tours[o.id]){const c={id:o.id,imported:true,at:Date.now()};SAFE.forEach(k=>{if(o[k]!==undefined)c[k]=typeof o[k]==="number"?o[k]:String(o[k]).slice(0,500)});
    if(!["ski","tour"].includes(c.kind))c.kind="ski";c.cap=Math.min(8,Math.max(2,+c.cap||8));if(o.hostName&&c.host&&!NAMES[c.host])NAMES[c.host]=String(o.hostName).slice(0,40);
-   S.tours[o.id]=c;if(c.host&&c.host!==ME)S.signups[o.id+"__"+c.host]={id:o.id+"__"+c.host,tour:o.id,uid:c.host,at:0};save()}
+   S.tours[o.id]=c;if(c.host&&c.host!==ME)S.signups[o.id+"__"+c.host]={id:o.id+"__"+c.host,tour:o.id,uid:c.host,name:c.hostName||o.hostName||"",status:"accepted",at:0};save()}
   return o.id}catch(e){return null}}
 function romeUTC(date,time){const[y,m,d]=date.split("-").map(Number),[hh,mm]=(time||"08:00").split(":").map(Number);let g=Date.UTC(y,m-1,d,hh,mm);
  try{const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Rome",hour12:false,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date(g)).reduce((a,x)=>(a[x.type]=x.value,a),{});
