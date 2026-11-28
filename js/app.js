@@ -95,6 +95,9 @@ req_wa:["Hallo! Ich möchte bei „{0}“ mitmachen. Hier ist meine Anfrage in O
 t_req_in:["Anfrage von {0} empfangen","Richiesta di {0} ricevuta","Request from {0} received"],t_req_foreign:["Diese Anfrage gehört zu einer Gruppe, die du auf diesem Gerät nicht verwaltest.","Questa richiesta riguarda un gruppo che non gestisci su questo dispositivo.","This request belongs to a group you don't manage on this device."],
 l_hostname:["Dein Name (als Organisator)","Il tuo nome (organizzatore)","Your name (organiser)"],
 org:["Organisator","Organizzatore","Organiser"],you:["du","tu","you"],
+mode_fb:["Online: Gruppen, Anfragen und Chats werden live zwischen allen Geräten geteilt.","Online: gruppi, richieste e chat sono condivisi in tempo reale tra tutti i dispositivi.","Online: groups, requests and chats sync live across all devices."],
+link_note_fb:["Wer den Link öffnet, landet direkt im Anmeldefenster dieser Gruppe. Du bekommst die Anfrage sofort in deiner App.","Chi apre il link arriva direttamente al modulo d'iscrizione. Ricevi subito la richiesta nella tua app.","Whoever opens the link lands straight in this group's sign-up form. The request reaches your app instantly."],
+fb_err:["Verbindung zur Datenbank fehlgeschlagen – Seite neu laden.","Connessione al database non riuscita – ricarica la pagina.","Couldn't connect to the database – reload the page."],
 reset:["Beispieldaten zurücksetzen","Ripristina dati di esempio","Reset example data"],close:["Schließen","Chiudi","Close"],prev:["Zurück","Indietro","Previous"],next:["Weiter","Avanti","Next"],
 };
 const AREAS=[["Cortina d'Ampezzo"],["Kronplatz","Plan de Corones","Kronplatz"],["Alta Badia"],["Gröden / Seiser Alm","Val Gardena / Alpe di Siusi","Val Gardena / Seiser Alm"],["Val di Fassa / Carezza"],["Arabba / Marmolada"],["3 Zinnen Dolomiten","Tre Cime Dolomiti","3 Zinnen Dolomites"],["Val di Fiemme / Obereggen"],["San Martino / Passo Rolle"],["Gitschberg Jochtal / Plose","Rio Pusteria / Bressanone","Gitschberg Jochtal / Plose"],["Alpe Lusia / San Pellegrino"],["Civetta"]];
@@ -160,6 +163,7 @@ const forced=()=>design==="glow"?null:DESIGNS[design].hero;
 const palOf=x=>forced()||(x.kind==="tour"?(x.time&&x.time<"07:00"?"dawn":"dusk"):["day","dawn","day","dusk"][hash(x.id)%4]);
 
 /* ---------- Zustand ---------- */
+let FB=false;const CONTACTS={};
 let db=null,user=null,assets=null,downloads=null,ME="me",mode="local",admin=false,readOnly=false;
 let view="list",filter="all",openId=null,mtab="info",modeKey="mode_loading",persist=false,pendingHash=location.hash;
 const S={tours:{},signups:{},invites:{},chats:{}};
@@ -271,7 +275,7 @@ function render(){
  const inv=Object.values(S.invites).filter(i=>i.to===ME&&S.tours[i.tour]);
  const reqs=[];all.forEach(x=>{if(x.host===ME)seats(x).pend.forEach(r=>reqs.push([r,x]))});
  const ic=$("#invc");if(ic){ic.hidden=!(inv.length+reqs.length);ic.textContent=inv.length+reqs.length}
- const reqH=reqs.length?`<h3>${esc(t("inv_req_t"))}</h3>`+reqs.map(([r,x])=>{const full=seats(x).full;return `<div class="invc"><div class="t"><b>${esc(dn(r))}</b> → ${esc(x.title)}<div class="meta">${esc(longDate(x.date))} · ${reqLine(r,x)}</div>${r.msg?`<div style="margin-top:4px">„${esc(r.msg)}“</div>`:""}</div>
+ const reqH=reqs.length?`<h3>${esc(t("inv_req_t"))}</h3>`+reqs.map(([r,x])=>{const full=seats(x).full;return `<div class="invc"><div class="t"><b>${esc(dn(r))}</b> → ${esc(x.title)}<div class="meta">${esc(longDate(x.date))} · ${reqLine(r,x)}</div>${msgOf(r)?`<div style="margin-top:4px">„${esc(msgOf(r))}“</div>`:""}</div>
   <div class="row"><button class="btn b-soft" data-act="open" data-id="${esc(x.id)}">${esc(t("inv_view"))}</button><button class="btn b-rose" data-act="accept" data-id="${esc(r.id)}" ${full||readOnly?"disabled":""}>${esc(t("accept"))}</button><button class="btn b-ghost" data-act="decline" data-id="${esc(r.id)}" ${readOnly?"disabled":""}>${esc(t("decline"))}</button></div></div>`}).join("")+(inv.length?`<h3 style="margin-top:10px">${esc(t("inv_inv_t"))}</h3>`:""):"";
  $("#invlist").innerHTML=(!inv.length&&!reqs.length)?`<div class="empty">${esc(t("inv_empty"))}</div>`:reqH+(inv.length?inv.map(i=>{const x=S.tours[i.tour],s=seats(x);return `<div class="invc"><div class="t">${esc(t("inv_from",nm(i.from)))} <b>${esc(x.title)}</b><div class="meta">${esc(longDate(x.date))} · ${esc(areaName(x.area))} · ${s.full?esc(t("booked")):esc(t("free_n",s.cap-s.conf.length,s.cap))}</div></div>
   <div class="row"><button class="btn b-soft" data-act="open" data-id="${esc(x.id)}">${esc(t("inv_view"))}</button><button class="btn b-rose" data-act="acc" data-id="${esc(i.id)}" ${readOnly||s.mine?"disabled":""}>${esc(t(s.mine?"inv_already":s.full?"req_btn_full":"inv_acc"))}</button><button class="btn b-ghost" data-act="dec" data-id="${esc(i.id)}" ${readOnly?"disabled":""}>${esc(t("inv_dec"))}</button></div></div>`}).join(""):"");
@@ -282,7 +286,7 @@ function render(){
 const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const b64d=s=>decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/"))));
 const SAFE=["kind","title","area","route","date","time","meet","level","cap","hm","note","host","hostName"];
-function inviteLink(x){if(mode==="db")return ARTIFACT_URL+"#t-"+x.id;
+function inviteLink(x){if(FB)return location.origin+location.pathname+"#t-"+x.id;if(mode==="db")return ARTIFACT_URL+"#t-"+x.id;
  const o={id:x.id};SAFE.forEach(k=>{if(x[k]!==undefined&&x[k]!=="")o[k]=x[k]});o.hostName=x.host===ME?(lsGet("otto-me-name")||""):(NAMES[x.host]||"");
  return location.origin+location.pathname+"#j-"+b64e(JSON.stringify(o))}
 function shareText(x){return t("share_text",x.title,longDate(x.date)+(x.time?", "+x.time:""),areaName(x.area),x.meet?(t("m_meet")+": "+x.meet):"",inviteLink(x)).replace(/\n\n/g,"\n")}
@@ -341,8 +345,8 @@ function infoHTML(x,s,host){
   <div class="box"><h3>${esc(t("invite_t"))}</h3>
    <label>${esc(t("invite_link"))}<div class="linkbox"><input id="linkin" readonly value="${esc(link)}"><button class="btn b-ink" data-act="copylink">${esc(t("copy_link"))}</button></div></label>
    <div class="row"><a class="btn b-wa" href="https://wa.me/?text=${esc(encodeURIComponent(shareText(x)))}" target="_blank" rel="noopener">${esc(t("whatsapp"))}</a>${canShare?`<button class="btn b-soft" data-act="share">${esc(t("share"))}</button>`:""}</div>
-   <p class="meta" style="margin:0">${esc(t(mode==="db"?"link_note_db":"link_note_local"))}</p>
-   ${mode==="db"||!persist?`<div class="row"><input id="q" placeholder="${esc(t("search_ph"))}" style="flex:1 1 200px" autocomplete="off"><span class="meta">${invited.length?esc(t("invited"))+" "+invited.map(i=>esc(nm(i.to))).join(", "):""}</span></div><div class="hits" id="hits"></div>`:""}
+   <p class="meta" style="margin:0">${esc(t(FB?"link_note_fb":mode==="db"?"link_note_db":"link_note_local"))}</p>
+   ${(mode==="db"&&!FB)||(mode==="local"&&!persist)?`<div class="row"><input id="q" placeholder="${esc(t("search_ph"))}" style="flex:1 1 200px" autocomplete="off"><span class="meta">${invited.length?esc(t("invited"))+" "+invited.map(i=>esc(nm(i.to))).join(", "):""}</span></div><div class="hits" id="hits"></div>`:""}
    ${host&&!readOnly?`<form id="gform" class="row" style="gap:8px"><input id="gname" maxlength="40" placeholder="${esc(t("guest_ph"))}" style="flex:1 1 200px"><button class="btn b-soft" ${s.full?"disabled":""}>${esc(t("guest_btn"))}</button></form>`:""}</div>`}
 function statusHTML(x,s){const m=s.mine;
  if(x.host===ME)return `<div class="row"><span class="pill" style="margin:0;padding:0 10px;height:28px;background:var(--ice);color:var(--bg)">Admin</span><b>${esc(t("st_admin"))}</b></div>`;
@@ -351,10 +355,11 @@ function statusHTML(x,s){const m=s.mine;
  if(m.status==="declined")return `<div class="warn row" style="justify-content:space-between"><span>${esc(t("st_declined"))}</span><button class="btn b-soft" data-act="leave">${esc(t("remove"))}</button></div>`;
  return `<div class="row" style="justify-content:space-between"><b>✅ ${esc(t("st_in"))}</b><button class="btn b-ink" data-act="leave" ${readOnly?"disabled":""}>${esc(t("leave"))}</button></div>`}
 const SKL={beg:"sk_beg",int:"sk_int",adv:"sk_adv"};
-function reqLine(r,x){return [r.skill&&SKL[r.skill]?t(SKL[r.skill]):"",x.kind==="tour"?(r.gear?"LVS ✓":"LVS ✗"):"",r.phone||"",r.email||""].filter(Boolean).map(esc).join(" · ")}
+const msgOf=r=>(CONTACTS[r.id]||{}).msg||r.msg||"";
+function reqLine(r,x){r={...r,...(CONTACTS[r.id]||{})};return [r.skill&&SKL[r.skill]?t(SKL[r.skill]):"",x.kind==="tour"?(r.gear?"LVS ✓":"LVS ✗"):"",r.phone||"",r.email||""].filter(Boolean).map(esc).join(" · ")}
 function adminHTML(x,s){const acc=s.conf.filter(m=>!m.guest&&m.uid!==x.host);
  return `<div class="box" style="border-color:var(--ice)"><h3>${esc(t("adm_t"))} · ${s.pend.length}</h3>
- ${s.pend.length?s.pend.map(r=>`<div class="invc" style="padding:12px"><div class="t"><b>${esc(dn(r))}</b><div class="meta">${reqLine(r,x)}</div>${r.msg?`<div style="margin-top:4px;white-space:pre-line">„${esc(r.msg)}“</div>`:""}</div>
+ ${s.pend.length?s.pend.map(r=>`<div class="invc" style="padding:12px"><div class="t"><b>${esc(dn(r))}</b><div class="meta">${reqLine(r,x)}</div>${msgOf(r)?`<div style="margin-top:4px;white-space:pre-line">„${esc(msgOf(r))}“</div>`:""}</div>
   <div class="row"><button class="btn b-rose" data-act="accept" data-id="${esc(r.id)}" ${s.full||readOnly?"disabled":""} title="${s.full?esc(t("adm_full")):""}">${esc(t("accept"))}</button><button class="btn b-ghost" data-act="decline" data-id="${esc(r.id)}" ${readOnly?"disabled":""}>${esc(t("decline"))}</button></div></div>`).join("")+(s.full?`<p class="meta" style="margin:0">${esc(t("adm_full"))}</p>`:""):`<p class="meta" style="margin:0">${esc(t("adm_none"))}</p>`}
  ${acc.length?`<details><summary style="cursor:pointer;font-weight:700;min-height:32px">${esc(t("adm_list"))} · ${acc.length}</summary><div style="display:grid;gap:6px;margin-top:8px">${acc.map(m=>`<div><b>${esc(dn(m))}</b> <span class="meta">${reqLine(m,x)}</span></div>`).join("")}</div></details>`:""}</div>`}
 let signupFor=null,invitedFlag=false;const SF={name:lsGet("otto-me-name")||"",phone:lsGet("otto-me-phone")||"",email:lsGet("otto-me-email")||"",skill:"int",gear:false,msg:""};
@@ -375,7 +380,10 @@ async function submitSignup(x){const name=SF.name.trim().slice(0,40);
  if(x.kind==="tour"&&!SF.gear){$("#serr").textContent=t("err_gear");return}
  if(readOnly){toast(t("t_ro"));return}
  lsSet("otto-me-name",name);lsSet("otto-me-phone",SF.phone);lsSet("otto-me-email",SF.email);
- const ok=await put("signups",x.id+"__"+ME,{tour:x.id,uid:ME,guest:null,name,phone:SF.phone.trim().slice(0,30),email:SF.email.trim().slice(0,60),skill:SF.skill,gear:!!SF.gear,msg:SF.msg.trim().slice(0,300),status:x.host===ME?"accepted":"pending",by:ME,at:Date.now()});
+ const priv={phone:SF.phone.trim().slice(0,30),email:SF.email.trim().slice(0,60),msg:SF.msg.trim().slice(0,300)},sid=x.id+"__"+ME;
+ const pub={tour:x.id,uid:ME,guest:null,name,skill:SF.skill,gear:!!SF.gear,status:x.host===ME?"accepted":"pending",by:ME,at:Date.now()};
+ const ok=await put("signups",sid,FB?pub:{...pub,...priv});
+ if(ok!==false&&FB&&(priv.phone||priv.email||priv.msg)){try{await db.collection("contacts").doc(sid).set({...priv,tour:x.id,uid:ME,host:x.host})}catch(e){}}
  if(ok===false)return;const inv=S.invites[x.id+"__"+ME];if(inv)await del("invites",inv.id);
  SF.msg="";signupFor=null;invitedFlag=false;mtab="info";renderModal();toast(t("t_requested"))}
 async function decide(id,status){const sg=S.signups[id],x=sg&&S.tours[sg.tour];if(!sg||!x||!isAdmin(x))return;
@@ -387,7 +395,7 @@ function photosHTML(x){if(!canChat(x))return chatHTML(x);const ph=msgs(x.id).fil
  return `<div class="row" style="justify-content:space-between"><h3>${esc(t("tab_photos"))} · ${ph.length}</h3><button class="btn b-rose" data-act="pick">📷 ${esc(t("photo_up"))}</button><input type="file" id="file" accept="image/*" hidden></div>
  ${ph.length?`<div class="photos">${ph.slice().reverse().map(m=>`<button data-act="zoom" data-src="${esc(imgSrc(m))}"><img loading="lazy" src="${esc(imgSrc(m))}" alt=""></button>`).join("")}</div>`:`<div class="locked">${esc(t("photos_empty"))}</div>`}`}
 function bindModal(x){
- const gf=$("#gform");if(gf)gf.onsubmit=async e=>{e.preventDefault();const n=$("#gname").value.trim();if(!n)return;$("#gname").value="";await put("signups",x.id+"__g"+uid(),{tour:x.id,uid:null,guest:n,by:ME,at:Date.now()});toast(t("t_guest",n))};
+ const gf=$("#gform");if(gf)gf.onsubmit=async e=>{e.preventDefault();const n=$("#gname").value.trim();if(!n)return;$("#gname").value="";await put("signups",x.id+"__g"+uid(),{tour:x.id,uid:null,guest:n,status:"accepted",by:ME,at:Date.now()});toast(t("t_guest",n))};
  const q=$("#q");if(q){let tm;q.onfocus=()=>search(x,q.value.trim());q.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>search(x,q.value.trim()),250)}}
  const mi=$("#msgin");if(mi)mi.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();sendMsg(x)}};
  const fi=$("#file");if(fi)fi.onchange=()=>{const f=fi.files?.[0];fi.value="";if(f)sendPhoto(x,f)}}
@@ -409,11 +417,12 @@ function ensureChat(x){if(mode!=="db"||!canChat(x)||chatSubId===x.id)return;stop
  chatSub=db.collection(CPATH(x.id)).orderBy("at").limit(300).onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{m[d.id]={...d.data(),id:d.id}});CHAT[x.id]=m;
   if(openId===x.id){if(mtab==="chat")paintChat();else if(mtab==="photos")renderModal();const tb=document.querySelector('[data-act=mtab][data-k=chat]');if(tb)tb.textContent=t("tab_chat")+" · "+Object.keys(m).length}},()=>{})}
 function stopChat(){if(chatSub){try{chatSub()}catch(e){}}chatSub=null;chatSubId=null}
+const nameIn=(x,u)=>{const sg=S.signups[x.id+"__"+u];if(sg&&sg.name)return sg.name;if(u===x.host&&x.hostName)return x.hostName;return nm(u)};
 function paintChat(force){const box=$("#msgs"),x=S.tours[openId];if(!box||!x)return;const nearBottom=force||box.scrollHeight-box.scrollTop-box.clientHeight<80;
  const list=msgs(x.id),host=x.host===ME||admin;let day="";
  box.innerHTML=list.length?list.map(m=>{const d=new Date(m.at||0),ds=d.toISOString().slice(0,10);let sep="";if(ds!==day){day=ds;sep=`<div class="daysep">${esc(ds===today?t("today"):d.toLocaleDateString(LOCALE[lang],{weekday:"short",day:"numeric",month:"short"}))}</div>`}
   const mine=m.uid===ME,src=imgSrc(m),time=d.toLocaleTimeString(LOCALE[lang],{hour:"2-digit",minute:"2-digit"});
-  return sep+`<div class="msg${mine?" mine":""}">${mine?"":`<span class="who">${esc(nm(m.uid))}</span>`}<div class="bub">${src?`<img src="${esc(src)}" alt="" data-act="zoom" data-src="${esc(src)}">`:""}${m.text?esc(m.text):""}</div><span class="who">${esc(time)}${(mine||host)&&!readOnly?` <button class="del" data-act="delmsg" data-id="${esc(m.id)}">${esc(t("del_msg"))}</button>`:""}</span></div>`}).join(""):`<p class="meta" style="text-align:center;margin:auto">${esc(t("chat_empty"))}</p>`;
+  return sep+`<div class="msg${mine?" mine":""}">${mine?"":`<span class="who">${esc(nameIn(x,m.uid))}</span>`}<div class="bub">${src?`<img src="${esc(src)}" alt="" data-act="zoom" data-src="${esc(src)}">`:""}${m.text?esc(m.text):""}</div><span class="who">${esc(time)}${(mine||host)&&!readOnly?` <button class="del" data-act="delmsg" data-id="${esc(m.id)}">${esc(t("del_msg"))}</button>`:""}</span></div>`}).join(""):`<p class="meta" style="text-align:center;margin:auto">${esc(t("chat_empty"))}</p>`;
  if(nearBottom)box.scrollTop=box.scrollHeight;names(list.map(m=>m.uid))}
 async function addMsg(x,body){const m={uid:ME,at:Date.now(),...body};
  if(mode==="db"){try{await db.collection(CPATH(x.id)).add(m);return true}catch(e){fail(e);return false}}
@@ -433,7 +442,7 @@ async function put(col,id,obj){if(mode!=="db"){S[col][id]={id,...obj};save();ren
 async function del(col,id){if(mode!=="db"){delete S[col][id];save();render();return}
  try{await db.collection(col).doc(id).delete()}catch(e){fail(e)}}
 async function delMsg(x,id){if(mode==="db"){try{await db.collection(CPATH(x.id)).doc(id).delete()}catch(e){fail(e)}}else{delete (S.chats[x.id]||{})[id];save();paintChat();if(mtab==="photos")renderModal()}}
-function fail(e){if(e?.code==="invalid_argument"){readOnly=true;toast(t("t_ro"));render()}else if(e?.code==="quota_exceeded")toast(t("t_quota"));else toast(t("t_fail"))}
+function fail(e){if(FB){toast(t("t_fail"));console.warn(e);return}if(e?.code==="invalid_argument"){readOnly=true;toast(t("t_ro"));render()}else if(e?.code==="quota_exceeded")toast(t("t_quota"));else toast(t("t_fail"))}
 function join(id){const x=S.tours[id];if(!x||seats(x).mine)return;if(!SF.name&&mode==="db"&&NAMES["__self"])SF.name=NAMES["__self"];if(openId!==id)openModal(id);signupFor=id;renderModal();setTimeout(()=>$("#sf-name")?.focus(),50)}
 let tt;function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("show"),2800)}
 async function copy(text,okMsg){try{await navigator.clipboard.writeText(text);toast(okMsg)}catch(e){const i=$("#linkin");if(i){i.focus();i.select()}toast(t("t_copyfail"))}}
@@ -465,6 +474,7 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-act]");if
  case"del":$("#delask").hidden=false;break;
  case"delno":$("#delask").hidden=true;break;
  case"delyes":if(x){(async()=>{const id=x.id,ms=members(x),iv=Object.values(S.invites).filter(i=>i.tour===id);closeModal();for(const s of ms)await del("signups",s.id);for(const i of iv)await del("invites",i.id);
+   if(FB){try{const cs=await db.collection("contacts").where("tour","==",id).where("host","==",ME).get();for(const d of cs.docs)await db.collection("contacts").doc(d.id).delete()}catch(_){}}
    if(mode==="db"){try{const snap=await db.collection(CPATH(id)).get();for(const d of snap.docs)await db.collection(CPATH(id)).doc(d.id).delete()}catch(_){}}else delete S.chats[id];
    await del("tours",id);toast(t("t_deleted"))})()}break;
  case"rm":del("signups",el.dataset.id);break;
@@ -493,7 +503,21 @@ renderShell();
 function startLocal(){let did=lsGet("otto-device-id");if(!did){did="u"+uid();lsSet("otto-device-id",did)}ME=did;NAMES[ME]="Du";let saved=null;try{let raw=lsGet(LS_KEY);if(raw&&raw.includes('"me"'))raw=raw.split('"me"').join(JSON.stringify(did)).split('__me"').join("__"+did+'"');saved=JSON.parse(raw||"null")}catch(e){}
  if(saved&&saved.tours){S.tours=saved.tours||{};S.signups=saved.signups||{};S.invites=saved.invites||{};S.chats=saved.chats||{}}else demo();
  persist=true;mode="local";modeKey="mode_local";render();routeHash()}
-if(!window.claude){startLocal();
+function loadScript(src){return new Promise((ok,no)=>{const el=document.createElement("script");el.src=src;el.onload=ok;el.onerror=no;document.head.appendChild(el)})}
+async function startFirebase(cfg){const V="10.14.1",B="https://www.gstatic.com/firebasejs/"+V+"/";
+ try{await loadScript(B+"firebase-app-compat.js");await Promise.all([loadScript(B+"firebase-auth-compat.js"),loadScript(B+"firebase-firestore-compat.js")]);
+  firebase.initializeApp(cfg);const auth=firebase.auth();
+  const u=await new Promise((ok,no)=>{const off=auth.onAuthStateChanged(async us=>{if(us){off();ok(us)}else{try{await auth.signInAnonymously()}catch(e){off();no(e)}}})});
+  ME=u.uid;NAMES[ME]="Du";db=firebase.firestore();FB=true;mode="db";persist=false;modeKey="mode_fb";render();
+  const timer=setTimeout(()=>{modeKey="mode_slow";render()},10000);const got={};
+  for(const col of ["tours","signups"])db.collection(col).onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{m[d.id]={...d.data(),id:d.id}});S[col]=m;
+    if(!snap.metadata.fromCache){got[col]=1;if(got.tours&&got.signups){clearTimeout(timer);modeKey="mode_fb"}}render();if(col==="tours")routeHash()},e=>{clearTimeout(timer);console.warn(e);modeKey="mode_err";render()});
+  db.collection("contacts").where("host","==",ME).onSnapshot(snap=>{for(const k in CONTACTS)delete CONTACTS[k];snap.docs.forEach(d=>{CONTACTS[d.id]=d.data()});render()},e=>console.warn(e));
+ }catch(e){console.warn(e);toast(t("fb_err"));startLocal()}}
+const FBCFG=window.OTTO_FIREBASE;
+if(!window.claude&&FBCFG&&FBCFG.apiKey&&FBCFG.projectId){startFirebase(FBCFG);
+ if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+else if(!window.claude){startLocal();
  if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
 else (async()=>{try{[db,user]=await Promise.all([claude.use("db"),claude.use("user")])}catch(e){db=null}
  if(!db){startLocal();persist=false;modeKey="mode_local";render();return}

@@ -52,7 +52,11 @@ Die ausführliche Anleitung steht in **[docs/ANLEITUNG.md](docs/ANLEITUNG.md)**.
 2. **Settings → Pages → Source: GitHub Actions** wählen
 3. Jeder Push auf `main` veröffentlicht die App automatisch unter `https://DEINNAME.github.io/otto-dolomiti/`
 
-## Wichtig: Daten
+## Daten
+
+Mit eingetragener Firebase-Konfiguration (`js/firebase-config.js`) läuft OTTO online: Gruppen, Anfragen, Zusagen, Chat und Fotos werden live zwischen allen Geräten geteilt. Die Sicherheitsregeln stehen in `firestore.rules`. Einrichtung: siehe [docs/ANLEITUNG.md](docs/ANLEITUNG.md#firebase-online-modus).
+
+### Ohne Firebase
 
 Auf GitHub Pages gibt es keinen Server. Die App läuft dort im **lokalen Modus**: Gruppen, Anmeldungen, Chat und Fotos werden im `localStorage` des Browsers gespeichert und sind **nur auf diesem Gerät** sichtbar. Der Einladungslink enthält alle Infos zur Gruppe. Eingeladene füllen das Anmeldefenster aus und schicken ihre Anfrage per WhatsApp-Link an den Organisator. Öffnet der Organisator diesen Link, erscheint die Anfrage in seiner App zum Annehmen oder Ablehnen. Für die Demo sind Beispielgruppen vorgeladen; über „Beispieldaten zurücksetzen“ kann man neu anfangen.
 

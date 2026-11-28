@@ -1,0 +1,57 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function tour(t) { return get(/databases/$(database)/documents/tours/$(t)).data; }
+    function isHost(t) { return signedIn() && tour(t).host == request.auth.uid; }
+    function isMember(t) {
+      let p = /databases/$(database)/documents/signups/$(t + '__' + request.auth.uid);
+      return exists(p) && get(p).data.status == 'accepted';
+    }
+
+    // Gruppen: alle Angemeldeten sehen sie, nur der Organisator ändert oder löscht
+    match /tours/{t} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.host == request.auth.uid
+        && request.resource.data.title is string && request.resource.data.title.size() <= 70
+        && request.resource.data.cap is number && request.resource.data.cap <= 8;
+      allow update: if signedIn() && resource.data.host == request.auth.uid
+        && request.resource.data.host == request.auth.uid && request.resource.data.cap <= 8;
+      allow delete: if signedIn() && resource.data.host == request.auth.uid;
+    }
+
+    // Anmeldungen: eigene Anfrage stellen, nur der Organisator nimmt an oder lehnt ab
+    match /signups/{s} {
+      allow read: if signedIn();
+      allow create: if signedIn() && (
+        (request.resource.data.uid == request.auth.uid
+          && s == request.resource.data.tour + '__' + request.auth.uid
+          && (request.resource.data.status == 'pending'
+              || (request.resource.data.status == 'accepted' && isHost(request.resource.data.tour))))
+        || (request.resource.data.uid == null && request.resource.data.guest is string
+          && request.resource.data.status == 'accepted' && isHost(request.resource.data.tour)));
+      allow update: if isHost(resource.data.tour)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'decidedAt']);
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isHost(resource.data.tour));
+    }
+
+    // Kontaktdaten (Telefon, E-Mail, Nachricht): nur die Person selbst und der Organisator
+    match /contacts/{c} {
+      allow read: if signedIn() && (resource.data.uid == request.auth.uid || resource.data.host == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.host == tour(request.resource.data.tour).host;
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || resource.data.host == request.auth.uid);
+    }
+
+    // Gruppenchat: nur Organisator und angenommene Teilnehmer
+    match /chats/{t}/msgs/{m} {
+      allow read: if signedIn() && (isHost(t) || isMember(t));
+      allow create: if signedIn() && (isHost(t) || isMember(t))
+        && request.resource.data.uid == request.auth.uid
+        && (!('text' in request.resource.data) || request.resource.data.text.size() <= 1000);
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isHost(t));
+    }
+  }
+}

@@ -90,3 +90,14 @@ Nach 1–2 Minuten ist die Änderung online. Falls noch die alte Version erschei
 Auf GitHub Pages speichert OTTO Gruppen und Anmeldungen **nur im Browser des jeweiligen Geräts**.
 Damit alle aus der Crew dieselben Gruppen sehen, braucht die App eine Online-Datenbank
 (z. B. Firebase oder Supabase). Siehe `README.md`.
+
+## Firebase (Online-Modus)
+
+OTTO nutzt Firebase, damit Gruppen, Anfragen und Chats zwischen allen Handys live laufen.
+
+1. **Authentication → Sign-in method:** „Anonymous“ aktivieren. Unter *Settings → Authorized domains* `DEINNAME.github.io` eintragen.
+2. **Firestore Database:** Datenbank in `eur3 (europe-west)` im *Production mode* anlegen.
+3. **Firestore → Rules:** den Inhalt von `firestore.rules` einfügen und **Publish** klicken.
+4. In `js/firebase-config.js` steht die Verbindung zum Projekt. Für ein anderes Projekt dort die Werte aus *Projekteinstellungen → Allgemein → Meine Apps* eintragen.
+
+Steht unten auf der Startseite „Online: …“, ist OTTO verbunden. Steht dort „Lokaler Modus“, stimmt etwas an Schritt 1–4 nicht.
