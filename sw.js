@@ -1,5 +1,5 @@
 /* OTTO Service Worker: macht die App offline nutzbar */
-const CACHE = "otto-v7";
+const CACHE = "otto-v8";
 const FILES = ["./", "index.html", "css/style.css", "js/app.js", "js/firebase-config.js", "manifest.webmanifest",
   "icons/icon.svg", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
 

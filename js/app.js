@@ -480,11 +480,13 @@ function shrinkImg(file,max){return new Promise((res,rej)=>{const url=URL.create
 async function sendPhoto(x,file){if(readOnly){toast(t("t_ro"));return}if(file.type&&!/^image\//.test(file.type)){toast(t("photo_fail"));return}toast(t("uploading"));
  let c;try{c=await shrink(file,mode==="db"&&assets?1800:1000)}catch(e){toast(t("photo_fmt"));return}
  try{let ok;
-  if(mode==="db"&&assets){const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));const r=await assets.upload(blob,{type:"image/jpeg"});ok=await addMsg(x,{img:r.id,text:""})}
-  else{let q=.75,data=c.toDataURL("image/jpeg",q);while(data.length>180000&&q>.35){q-=.1;data=c.toDataURL("image/jpeg",q)}
+  let up=null;if(mode==="db"&&assets){try{const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));up=await assets.upload(blob,{type:"image/jpeg"})}catch(e){console.warn("assets upload failed, using inline photo",e);up=null}}
+  if(up&&up.id){ok=await addMsg(x,{img:up.id,text:""})}
+  else{if(c.width>1000||c.height>1000){const k=1000/Math.max(c.width,c.height),c3=document.createElement("canvas");c3.width=Math.round(c.width*k);c3.height=Math.round(c.height*k);c3.getContext("2d").drawImage(c,0,0,c3.width,c3.height);c=c3}
+   let q=.75,data=c.toDataURL("image/jpeg",q);while(data.length>180000&&q>.35){q-=.1;data=c.toDataURL("image/jpeg",q)}
    if(data.length>240000){const c2=document.createElement("canvas"),k=700/Math.max(c.width,c.height);c2.width=Math.round(c.width*k);c2.height=Math.round(c.height*k);c2.getContext("2d").drawImage(c,0,0,c2.width,c2.height);data=c2.toDataURL("image/jpeg",.6)}
    ok=await addMsg(x,{data,text:""})}
-  if(ok)toast(t("photo_ok"))}catch(e){console.warn(e);toast(e?.code==="quota_or_state"||e?.code==="quota_exceeded"?t("photo_full"):String(e?.code||"").includes("permission")?t("photo_perm"):t("photo_fail"))}}
+  if(ok)toast(t("photo_ok"))}catch(e){console.warn(e);toast(e?.code==="quota_or_state"||e?.code==="quota_exceeded"?t("photo_full"):String(e?.code||"").includes("permission")?t("photo_perm"):t("photo_fail")+(e?.code?" ("+e.code+")":e?.message?" ("+String(e.message).slice(0,60)+")":""))}}
 
 /* ---------- Schreiben ---------- */
 async function put(col,id,obj){if(mode!=="db"){S[col][id]={id,...obj};save();render();return true}
