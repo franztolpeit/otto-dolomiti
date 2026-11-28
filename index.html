@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OTTO · Dolomiti Ski Crew</title>
-<meta name="description" content="Ski-Community für die Dolomiten: Skitage und Skitouren für max. 8 Personen planen, einladen, anmelden.">
+<meta name="description" content="Ski-Community für die Dolomiten: Skitage und Skitouren für max. 8 Personen planen, einladen, chatten.">
 <meta name="theme-color" content="#e0607e">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -16,79 +16,19 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="bar"><div class="wrap">
-  <div class="logo"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M1 25 9 6l3 6 4-11 5 12 3-5 9 17Z" fill="var(--rose)"/><path d="m14 6 2-5 2 5-2-1Z" fill="#fff"/></svg>OTTO <small>Dolomiti Ski Crew · max. 8</small></div>
-  <nav class="nav" aria-label="Bereiche">
-    <button data-v="list" aria-current="true">Gruppen</button>
-    <button data-v="plan">Planen</button>
-    <button data-v="inv">Einladungen<span class="pill" id="invc" hidden>0</span></button>
-    <button data-v="slides">Gebiete</button>
-  </nav>
-</div></header>
-
-<section class="hero" id="hero"><div class="shade"></div><div class="snow"></div>
-  <div class="copy">
-    <h1>Acht Plätze. Ein Tag in den Dolomiten.</h1>
-    <p>Skitour oder Pistentag im Dolomiti Superski: Gruppe aufmachen, Freunde einladen. Sind 8 dabei, ist sie ausgebucht.</p>
-    <div class="row"><button class="btn b-rose" data-go="plan" data-k="ski">Skitag planen</button><button class="btn b-ghost" data-go="plan" data-k="tour">Skitour einladen</button></div>
-  </div>
-</section>
-
+<header class="bar"><div class="wrap" id="bar"></div></header>
+<section class="hero" id="hero"></section>
 <main>
-<section class="band" id="v-list"><div class="wrap">
-  <div class="head"><h2>Offene Gruppen</h2>
-    <div class="chips" id="chips">
-      <button data-f="all" aria-pressed="true">Alle</button><button data-f="ski" aria-pressed="false">Skifahren</button><button data-f="tour" aria-pressed="false">Skitouren</button><button data-f="free" aria-pressed="false">Freie Plätze</button><button data-f="mine" aria-pressed="false">Meine</button>
-    </div></div>
-  <div class="grid" id="grid"></div>
-  <p class="note" id="mode">Lade Gruppen …</p>
-</div></section>
-
-<section class="band" id="v-plan" hidden><div class="wrap plan">
-  <div>
-    <h2 id="ptitle">Skitag organisieren</h2>
-    <p class="meta" style="margin:8px 0 18px">Du bist automatisch Platz 1. Max. 8 Personen, danach gilt „Sold out“ und neue Anmeldungen kommen auf die Warteliste.</p>
-    <form id="form" novalidate>
-      <div class="seg" role="group" aria-label="Art"><button type="button" data-kind="ski" aria-pressed="true">Skifahren</button><button type="button" data-kind="tour" aria-pressed="false">Skitour</button></div>
-      <label>Titel<input id="f-title" required maxlength="70" placeholder="z. B. Sella Ronda im Uhrzeigersinn"></label>
-      <div class="two">
-        <label>Skigebiet<select id="f-area"></select></label>
-        <label>Route / Ziel<input id="f-route" maxlength="80" placeholder="z. B. Orange Runde"></label>
-      </div>
-      <div class="two">
-        <label>Datum<input id="f-date" type="date" required></label>
-        <label>Treffzeit<input id="f-time" type="time" value="08:30"></label>
-      </div>
-      <label>Treffpunkt<input id="f-meet" maxlength="80" placeholder="z. B. Talstation Ciampinoi, Wolkenstein"></label>
-      <div class="two">
-        <label>Niveau<select id="f-level"></select></label>
-        <label id="hmwrap" hidden>Höhenmeter Aufstieg<input id="f-hm" type="number" min="0" max="3000" step="50" placeholder="z. B. 900"></label>
-      </div>
-      <div><div style="font-weight:600;font-size:14px;margin-bottom:6px">Plätze inkl. dir</div><div class="capsel" id="capsel"></div></div>
-      <label>Infos für die Gruppe<textarea id="f-note" maxlength="500" placeholder="Skipass, Mittagspause auf der Hütte, Tempo …"></textarea></label>
-      <div class="warn" id="tourwarn" hidden>Skitour: LVS-Gerät, Schaufel und Sonde für alle Pflicht. Vorher den Lawinenbericht prüfen: <a href="https://lawinen.report" target="_blank" rel="noopener">lawinen.report</a></div>
-      <div class="row"><button class="btn b-rose" type="submit" id="fsub">Gruppe erstellen</button><span class="meta" id="ferr"></span></div>
-    </form>
-  </div>
-  <aside class="preview"><p class="meta" style="margin:0 0 8px">Vorschau</p><div id="pv"></div></aside>
-</div></section>
-
-<section class="band" id="v-inv" hidden><div class="wrap">
-  <h2 style="margin-bottom:18px">Deine Einladungen</h2>
-  <div class="inv" id="invlist"></div>
-</div></section>
-
-<section class="band slides" id="v-slides"><div class="wrap">
-  <div class="head"><div><h2>Winter-Slides: Dolomiti Superski</h2><p class="meta" style="margin:6px 0 0">Ideen für den nächsten Gruppentag. Mit einem Tipp übernimmst du sie in die Planung.</p></div>
-    <div class="arrows"><button id="prev" aria-label="Zurück">←</button><button id="next" aria-label="Weiter">→</button></div></div>
-  <div class="scroller" id="scroller" tabindex="0" aria-label="Touren-Ideen"></div>
-  <div class="areas" id="areas"></div>
-</div></section>
+  <section class="band" id="v-list"><div class="wrap" id="list"></div></section>
+  <section class="band" id="v-plan" hidden><div class="wrap plan" id="plan"></div></section>
+  <section class="band" id="v-inv" hidden><div class="wrap" id="inv"></div></section>
+  <section class="band slides" id="v-slides"><div class="wrap" id="slides"></div></section>
+  <section class="band" id="v-design"><div class="wrap" id="design"></div></section>
 </main>
-
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="modal" id="modal"></div></div>
+<div class="lb" id="lb"><button id="lbx" aria-label="Close">×</button><img id="lbimg" alt=""></div>
 <div class="toast" id="toast" role="status"></div>
-
+<noscript>Bitte JavaScript aktivieren.</noscript>
 <script src="js/app.js"></script>
 </body>
 </html>

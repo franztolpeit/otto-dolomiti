@@ -9,11 +9,15 @@ Ski-Community-App für die Dolomiten. Skitage und Skitouren im Dolomiti Superski
 - **Skifahren & Skitouren:** Pistentag (blau / rot / schwarz) oder Skitour mit Höhenmetern und LVS-Hinweis
 - **Max. 8 Plätze:** frei wählbar von 2 bis 8, Platzanzeige als „Gondel“ mit Sitzplätzen
 - **SOLD OUT + Warteliste:** automatisch, sobald die Gruppe voll ist
-- **Einladungen:** Freunde einladen, zusagen oder ablehnen, Einladungstext kopieren (z. B. für WhatsApp)
+- **Gruppenchat:** nur für Teilnehmer der jeweiligen Gruppe, mit Fotos
+- **Foto-Galerie** pro Gruppe
+- **Einladung per Link:** Link kopieren, per WhatsApp oder über das Teilen-Menü des Handys verschicken
+- **Kalendereintrag per Button:** Apple / Outlook (.ics, mit Erinnerung am Vorabend) oder Google Kalender
+- **Sprachen:** Deutsch, Italiano, English
+- **4 Designs:** Alpenglühen, Gletscher, Nacht, Pulverschnee
 - **Gäste ohne App:** der Organisator kann Gäste per Namen eintragen
-- **Winter-Slides:** Ideen wie Sella Ronda, Hidden Valley, Marmolada, Giro della Grande Guerra, Fanes; mit einem Klick in die Planung übernehmen
-- **Alle 12 Dolomiti-Superski-Gebiete** im Formular
-- Dolomiten-Design mit Alpenglühen und Schneefall, Hell- und Dunkelmodus, für Handys optimiert
+- **Winter-Slides:** Ideen wie Sella Ronda, Hidden Valley, Marmolada, Giro della Grande Guerra, Fanes, Nachtskitour
+- **Alle 12 Dolomiti-Superski-Gebiete**, installierbar als App, offline nutzbar
 
 ## Projektstruktur
 
@@ -48,7 +52,7 @@ Die ausführliche Anleitung steht in **[docs/ANLEITUNG.md](docs/ANLEITUNG.md)**.
 
 ## Wichtig: Daten
 
-Auf GitHub Pages gibt es keinen Server. Die App läuft dort im **lokalen Modus**: Gruppen und Anmeldungen werden im `localStorage` des Browsers gespeichert und sind **nur auf diesem Gerät** sichtbar. Für die Demo sind Beispielgruppen vorgeladen; über „Beispieldaten zurücksetzen“ kann man neu anfangen.
+Auf GitHub Pages gibt es keinen Server. Die App läuft dort im **lokalen Modus**: Gruppen, Anmeldungen, Chat und Fotos werden im `localStorage` des Browsers gespeichert und sind **nur auf diesem Gerät** sichtbar. Der Einladungslink enthält alle Infos zur Gruppe, damit Eingeladene sie auf ihrem Gerät sehen und in den Kalender eintragen können. Für die Demo sind Beispielgruppen vorgeladen; über „Beispieldaten zurücksetzen“ kann man neu anfangen.
 
 Damit mehrere Leute dieselben Gruppen sehen und sich gegenseitig einladen können, braucht die App ein Backend mit Login und Datenbank, z. B. **Firebase** (Auth + Firestore) oder **Supabase**. Die Datenstruktur ist schon darauf ausgelegt:
 
@@ -57,6 +61,7 @@ Damit mehrere Leute dieselben Gruppen sehen und sich gegenseitig einladen könne
 | `tours` | `kind` (`ski`/`tour`), `title`, `area`, `route`, `date`, `time`, `meet`, `level`, `cap` (≤ 8), `hm`, `note`, `host`, `at` |
 | `signups` | `tour`, `uid` oder `guest`, `by`, `at`. Die ersten `cap` Einträge nach `at` sind bestätigt, alle weiteren stehen auf der Warteliste |
 | `invites` | `tour`, `to`, `from`, `at` |
+| `chats/{tourId}/msgs` | `uid`, `text`, `img` oder `data` (Foto), `at` |
 
 Die Funktionen `put()` und `del()` in `js/app.js` sind die einzigen Stellen, an denen geschrieben wird. Dort wird das Backend angebunden.
 
