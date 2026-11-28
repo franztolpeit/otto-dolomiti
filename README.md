@@ -11,6 +11,7 @@ Ski-Community-App für die Dolomiten. Skitage und Skitouren im Dolomiti Superski
 - **SOLD OUT + Warteliste:** automatisch, sobald die Gruppe voll ist
 - **Anmeldung mit Freigabe:** Wer den Einladungslink öffnet, bekommt ein Anmeldefenster (Name, Telefon, E-Mail, Können, LVS bei Skitouren, Nachricht). Der Organisator ist Admin der Gruppe und nimmt Anfragen an oder lehnt sie ab
 - **Organisator** steht auf jeder Gruppe und auf seinem Platz in der Gondel
+- **Wetter & Lawinenlage bei Skitouren:** Prognose auf Tourenhöhe (Open-Meteo, bis 16 Tage vorher) mit Temperatur, Wind, Neuschnee und Nullgradgrenze, dazu die Lawinengefahrenstufe des Gebiets aus dem EAWS-Bulletin (Euregio / ARPAV Veneto)
 - **Gruppenchat:** nur für Teilnehmer der jeweiligen Gruppe, mit Fotos
 - **Foto-Galerie** pro Gruppe
 - **Einladung per Link:** Link kopieren, per WhatsApp oder über das Teilen-Menü des Handys verschicken

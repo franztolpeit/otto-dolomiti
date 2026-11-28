@@ -98,6 +98,18 @@ org:["Organisator","Organizzatore","Organiser"],you:["du","tu","you"],
 mode_fb:["Online: Gruppen, Anfragen und Chats werden live zwischen allen Geräten geteilt.","Online: gruppi, richieste e chat sono condivisi in tempo reale tra tutti i dispositivi.","Online: groups, requests and chats sync live across all devices."],
 link_note_fb:["Wer den Link öffnet, landet direkt im Anmeldefenster dieser Gruppe. Du bekommst die Anfrage sofort in deiner App.","Chi apre il link arriva direttamente al modulo d'iscrizione. Ricevi subito la richiesta nella tua app.","Whoever opens the link lands straight in this group's sign-up form. The request reaches your app instantly."],
 fb_err:["Verbindung zur Datenbank fehlgeschlagen – Seite neu laden.","Connessione al database non riuscita – ricarica la pagina.","Couldn't connect to the database – reload the page."],
+wx_t:["Wetter & Lawinenlage","Meteo e valanghe","Weather & avalanches"],wx_at:["auf ca. {0} m","a circa {0} m","at approx. {0} m"],wx_load:["Lade Wetter und Lawinenbericht …","Carico meteo e bollettino …","Loading weather and avalanche report …"],
+wx_far:["Die Wetterprognose gibt es ab dem {0}.","Le previsioni sono disponibili dal {0}.","The forecast is available from {0}."],wx_fail:["Wetter konnte nicht geladen werden.","Impossibile caricare il meteo.","Couldn't load the weather."],
+wx_temp:["Temperatur","Temperatura","Temperature"],wx_wind:["Wind (Böen)","Vento (raffiche)","Wind (gusts)"],wx_snow:["Neuschnee am Tag","Neve fresca nel giorno","New snow that day"],wx_snow72:["Neuschnee 3 Tage davor","Neve fresca 3 giorni prima","New snow 3 days before"],wx_frz:["Nullgradgrenze (Mittag)","Zero termico (mezzogiorno)","Freezing level (noon)"],
+av_t:["Lawinengefahr","Pericolo valanghe","Avalanche danger"],av_lv:[["gering","mäßig","erheblich","groß","sehr groß"],["debole","moderato","marcato","forte","molto forte"],["low","moderate","considerable","high","very high"]],
+av_later:["Der Lawinenbericht für diesen Tag erscheint am Vorabend um ca. 17 Uhr.","Il bollettino per questo giorno esce la sera prima verso le 17.","The report for this day is published the evening before, around 5 pm."],
+av_none:["Für dieses Gebiet liegt noch kein Lawinenbericht vor.","Per questa zona non c'è ancora un bollettino.","No avalanche report for this area yet."],
+av_note:["Höchste Stufe im Gebiet. Vor der Tour immer den vollständigen Bericht lesen.","Grado massimo nella zona. Prima dell'uscita leggi sempre il bollettino completo.","Highest level in the area. Always read the full report before the tour."],
+av_link:["Ganzer Lawinenbericht","Bollettino completo","Full avalanche report"],wx_src:["Wetter: Open-Meteo · Lawinen: EAWS / Euregio / ARPAV","Meteo: Open-Meteo · Valanghe: EAWS / Euregio / ARPAV","Weather: Open-Meteo · Avalanches: EAWS / Euregio / ARPAV"],
+wx_claude:["Live-Wetter und Lawinenstufe werden in der GitHub-Version angezeigt. Hier findest du die Berichte:","Meteo e grado di pericolo in tempo reale sono nella versione GitHub. Qui trovi i bollettini:","Live weather and danger level show in the GitHub version. Reports here:"],
+photo_fmt:["Dieses Bildformat geht nicht (z. B. HEIC). Am iPhone: Einstellungen → Kamera → Formate → „Maximale Kompatibilität“, oder einen Screenshot des Fotos senden.","Formato non supportato (es. HEIC). Su iPhone: Impostazioni → Fotocamera → Formati → „Più compatibile“, oppure invia uno screenshot della foto.","This image format isn't supported (e.g. HEIC). On iPhone: Settings → Camera → Formats → “Most Compatible”, or send a screenshot of the photo."],
+photo_perm:["Keine Berechtigung: Fotos können nur Organisator und angenommene Teilnehmer senden.","Nessun permesso: solo l'organizzatore e i partecipanti accettati possono inviare foto.","No permission: only the organiser and accepted members can send photos."],
+photo_ok:["Foto gesendet","Foto inviata","Photo sent"],
 reset:["Beispieldaten zurücksetzen","Ripristina dati di esempio","Reset example data"],close:["Schließen","Chiudi","Close"],prev:["Zurück","Indietro","Previous"],next:["Weiter","Avanti","Next"],
 };
 const AREAS=[["Cortina d'Ampezzo"],["Kronplatz","Plan de Corones","Kronplatz"],["Alta Badia"],["Gröden / Seiser Alm","Val Gardena / Alpe di Siusi","Val Gardena / Seiser Alm"],["Val di Fassa / Carezza"],["Arabba / Marmolada"],["3 Zinnen Dolomiten","Tre Cime Dolomiti","3 Zinnen Dolomites"],["Val di Fiemme / Obereggen"],["San Martino / Passo Rolle"],["Gitschberg Jochtal / Plose","Rio Pusteria / Bressanone","Gitschberg Jochtal / Plose"],["Alpe Lusia / San Pellegrino"],["Civetta"]];
@@ -114,6 +126,37 @@ const SLIDES=[
   d:["Skisafari entlang der historischen Frontlinie des Ersten Weltkriegs, mit Hütten und Museen.","Ski safari lungo l'antico fronte della Prima guerra mondiale, tra rifugi e musei.","A ski safari along the historic WWI front line, with huts and museums."]},
  {k:"tour",a:3,p:"night",lv:"blue",t:["Nachtskitour Seiser Alm","Scialpinismo notturno all'Alpe di Siusi","Night ski tour Seiser Alm"],r:["Aufstieg zur Hütte","Salita al rifugio","Climb to the hut"],
   d:["Mit Stirnlampe hinauf zur Hütte, Knödel und Abfahrt unterm Sternenhimmel.","Con la frontale fino al rifugio, canederli e discesa sotto le stelle.","Headlamps up to the hut, dumplings, and a descent under the stars."]}];
+/* Koordinaten, Tourenhöhe und Lawinen-Regionen (EAWS) je Skigebiet */
+const GEO={"Cortina d'Ampezzo":[46.54,12.14,2300,["IT-34-BL"]],"Kronplatz":[46.74,11.96,2200,["IT-32-BZ-19"]],"Alta Badia":[46.56,11.89,2400,["IT-32-BZ-18-02","IT-32-BZ-19"]],
+ "Gröden / Seiser Alm":[46.56,11.72,2400,["IT-32-BZ-18-02"]],"Val di Fassa / Carezza":[46.43,11.70,2400,["IT-32-TN-16","IT-32-BZ-17"]],"Arabba / Marmolada":[46.47,11.87,2500,["IT-34-BL","IT-32-TN-16"]],
+ "3 Zinnen Dolomiten":[46.66,12.35,2300,["IT-32-BZ-20"]],"Val di Fiemme / Obereggen":[46.38,11.53,2200,["IT-32-TN-09","IT-32-BZ-17"]],"San Martino / Passo Rolle":[46.27,11.80,2300,["IT-32-TN-13"]],
+ "Gitschberg Jochtal / Plose":[46.70,11.70,2200,["IT-32-BZ-18-01","IT-32-BZ-10"]],"Alpe Lusia / San Pellegrino":[46.37,11.78,2200,["IT-32-TN-16"]],"Civetta":[46.38,12.03,2200,["IT-34-BL"]]};
+const AVCOL=["#ccff66","#ffff00","#ff9900","#ff0000","#a00000"];
+const WX={},AV={};
+const wmo=c=>c===0?["☀️",["Sonnig","Sereno","Sunny"]]:c<=2?["⛅",["Teils bewölkt","Poco nuvoloso","Partly cloudy"]]:c===3?["☁️",["Bewölkt","Nuvoloso","Overcast"]]:c<=48?["🌫️",["Nebel","Nebbia","Fog"]]:c<=67?["🌧️",["Regen","Pioggia","Rain"]]:c<=77?["❄️",["Schneefall","Neve","Snow"]]:c<=82?["🌦️",["Schauer","Rovesci","Showers"]]:c<=86?["🌨️",["Schneeschauer","Rovesci di neve","Snow showers"]]:["⛈️",["Gewitter","Temporale","Thunderstorm"]];
+const dShift=(d,n)=>{const x=new Date(d+"T12:00");x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+async function loadWx(x){const g=GEO[x.area];if(!g||window.claude)return;const k=x.area+"|"+x.date;if(WX[k])return;WX[k]={state:"load"};
+ const last=dShift(today,15);if(x.date>last){WX[k]={state:"far",from:dShift(x.date,-15)};return}
+ try{const u="https://api.open-meteo.com/v1/forecast?latitude="+g[0]+"&longitude="+g[1]+"&elevation="+g[2]+"&timezone=Europe%2FRome&start_date="+dShift(x.date,-3)+"&end_date="+x.date+"&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max&hourly=freezing_level_height";
+  const r=await fetch(u);if(!r.ok)throw 0;const j=await r.json(),d=j.daily,i=d.time.indexOf(x.date);if(i<0)throw 0;
+  const fz=j.hourly.time.indexOf(x.date+"T12:00");WX[k]={state:"ok",code:d.weather_code[i],tmax:d.temperature_2m_max[i],tmin:d.temperature_2m_min[i],snow:d.snowfall_sum[i],snow72:d.snowfall_sum.slice(0,i).reduce((a,b)=>a+(b||0),0),wind:d.wind_speed_10m_max[i],gust:d.wind_gusts_10m_max[i],frz:fz>=0?j.hourly.freezing_level_height[fz]:null}}
+ catch(e){WX[k]={state:"fail"}}}
+async function loadAv(x){const g=GEO[x.area];if(!g||window.claude)return;const k=x.area+"|"+x.date;if(AV[k])return;
+ if(x.date>dShift(today,1)){AV[k]={state:"later"};return}AV[k]={state:"load"};
+ try{const r=await fetch("https://static.avalanche.report/eaws_bulletins/"+x.date+"/"+x.date+".ratings.json");if(!r.ok)throw 0;const j=(await r.json()).maxDangerRatings||{};let mx=0;
+  for(const [key,v] of Object.entries(j))if(g[3].some(id=>key===id||key.startsWith(id+"-")||key.startsWith(id+":"))&&+v>mx)mx=+v;
+  AV[k]=mx>0?{state:"ok",lv:Math.min(5,mx)}:{state:"none"}}catch(e){AV[k]={state:"none"}}}
+async function loadConditions(x){if(x.kind!=="tour"||x.date<today)return;const k=x.area+"|"+x.date;const had=!!(WX[k]&&AV[k]);await Promise.all([loadWx(x),loadAv(x)]);if(!had&&openId===x.id&&mtab==="info"&&!signupFor)renderModal()}
+function avLink(x){const g=GEO[x.area];return g&&g[3].some(i=>i.startsWith("IT-34"))&&!g[3].some(i=>i.startsWith("IT-32"))?"https://www.avalanches.org/":"https://lawinen.report/bulletin/"+(x.date>dShift(today,1)?"latest":x.date)}
+function wxHTML(x){if(x.kind!=="tour"||x.date<today)return "";const g=GEO[x.area],k=x.area+"|"+x.date,w=WX[k],a=AV[k];
+ if(window.claude||!g)return `<div class="box"><h3>${esc(t("wx_t"))}</h3><p class="meta" style="margin:0">${esc(t("wx_claude"))}</p><div class="row"><a class="btn b-soft" href="${esc(avLink(x))}" target="_blank" rel="noopener">⚠️ ${esc(t("av_link"))}</a><a class="btn b-soft" href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">☁️ Open-Meteo</a></div></div>`;
+ let wh;if(!w||w.state==="load")wh=`<p class="meta" style="margin:0">${esc(t("wx_load"))}</p>`;else if(w.state==="far")wh=`<p class="meta" style="margin:0">${esc(t("wx_far",longDate(w.from)))}</p>`;else if(w.state==="fail")wh=`<p class="meta" style="margin:0">${esc(t("wx_fail"))}</p>`;
+ else{const c=wmo(w.code),r=v=>v==null?"–":Math.round(v);wh=`<div class="row" style="gap:14px;align-items:center"><span style="font-size:40px;line-height:1">${c[0]}</span><div><b style="font-size:20px">${esc(c[1][LI()])}</b><div class="meta">${esc(t("wx_at",g[2]))}</div></div></div>
+  <div class="facts"><div><small>${esc(t("wx_temp"))}</small><b>${r(w.tmin)}° / ${r(w.tmax)}°C</b></div><div><small>${esc(t("wx_wind"))}</small><b>${r(w.wind)} (${r(w.gust)}) km/h</b></div><div><small>${esc(t("wx_snow"))}</small><b>${r(w.snow)} cm</b></div><div><small>${esc(t("wx_snow72"))}</small><b>${r(w.snow72)} cm</b></div><div><small>${esc(t("wx_frz"))}</small><b>${w.frz==null?"–":Math.round(w.frz/50)*50+" m"}</b></div></div>`}
+ let ah;if(!a||a.state==="load")ah="";else if(a.state==="later")ah=`<p class="meta" style="margin:0">${esc(t("av_later"))}</p>`;else if(a.state==="none")ah=`<p class="meta" style="margin:0">${esc(t("av_none"))}</p>`;
+ else ah=`<div class="row" style="gap:12px;align-items:center"><span style="display:grid;place-items:center;width:52px;height:52px;border-radius:10px;background:${AVCOL[a.lv-1]};color:${a.lv>=4?"#fff":"#1a1c2e"};font-size:26px;font-weight:900">${a.lv}</span><div><b style="font-size:18px">${esc(T.av_lv[LI()][a.lv-1])}</b><div class="meta">${esc(t("av_note"))}</div></div></div>`;
+ return `<div class="box" style="border-color:var(--ice)"><h3>${esc(t("wx_t"))} · ${esc(fmt(x.date).d+". "+fmt(x.date).m)}</h3>${wh}<h3 style="margin-top:6px">${esc(t("av_t"))}</h3>${ah}
+  <div class="row"><a class="btn b-soft" href="${esc(avLink(x))}" target="_blank" rel="noopener">⚠️ ${esc(t("av_link"))}</a></div><p class="meta" style="margin:0;font-size:13px">${esc(t("wx_src"))}</p></div>`}
 const LVCOL={blue:"#2f6fd0",red:"#d62839",black:"var(--ink)"};
 const PAL={
  dawn:{s1:"#f7b6a6",s2:"#9fb2e0",b:"#cbbfe0",f1:"#ffc6b8",f2:"#8b7aa0",sun:"#fff1d6"},
@@ -326,7 +369,7 @@ function renderModal(){const x=S.tours[openId];if(!x){closeModal();return}
  if(mtab==="chat"){paintChat(true);const mi=$("#msgin");if(mi&&keep.msg)mi.value=keep.msg}
  if($("#q")&&keep.q)$("#q").value=keep.q;if($("#gname")&&keep.g)$("#gname").value=keep.g;
  if(keep.focus&&document.getElementById(keep.focus))document.getElementById(keep.focus).focus();
- bindModal(x);ensureChat(x);
+ bindModal(x);ensureChat(x);if(mtab==="info")loadConditions(x);
  const sf=$("#sform");if(sf){sf.oninput=sf.onchange=e=>{const k=e.target.dataset.s;if(k)SF[k]=e.target.type==="checkbox"?e.target.checked:e.target.value};sf.onsubmit=e=>{e.preventDefault();submitSignup(x)}}}
 function infoHTML(x,s,host){
  const seatH=Array.from({length:s.cap},(_,i)=>{const m=s.conf[i];if(!m)return `<div class="seat"><span class="meta">${esc(t("m_free",i+1))}</span></div>`;const n=dn(m);
@@ -336,6 +379,7 @@ function infoHTML(x,s,host){
   <div><small>${esc(t("m_meet"))}</small><b>${esc(x.meet||t("m_meet_tbd"))}</b></div><div><small>${esc(t("org"))}</small><b>${esc(orgName(x))}</b></div><div><small>${esc(t("m_level"))}</small><span class="lvl"><i style="background:${LVCOL[x.level]||LVCOL.blue}"></i>${esc(lvlLabel(x.kind,x.level))}</span>${x.hm?`<br>↑ ${esc(x.hm)} m`:""}</div></div>
   ${x.note?`<p style="margin:0;white-space:pre-line">${esc(x.note)}</p>`:""}
   ${x.kind==="tour"?`<div class="warn">${esc(t("warn_tour"))} <a href="https://lawinen.report" target="_blank" rel="noopener">lawinen.report</a></div>`:""}
+  ${wxHTML(x)}
   <div><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3>${esc(t("m_gondola"))} · ${s.conf.length}/${s.cap}</h3><span class="meta">${x.demo?esc(t("demo")):""}</span></div><div class="big8">${seatH}</div>
   </div>${statusHTML(x,s)}${isAdmin(x)?adminHTML(x,s):""}
   <div class="row">
@@ -390,15 +434,15 @@ async function decide(id,status){const sg=S.signups[id],x=sg&&S.tours[sg.tour];i
  if(status==="accepted"&&seats(x).full){toast(t("adm_full"));return}
  const{id:_,...b}=sg;await put("signups",id,{...b,status,decidedAt:Date.now()});toast(t(status==="accepted"?"t_accepted":"t_declined_req",dn(sg)))}
 function chatHTML(x){if(!canChat(x)){const s=seats(x);return `<div class="locked"><p style="margin:0 0 14px">${esc(t(!s.mine?"chat_locked":s.mine.status==="declined"?"st_declined":"chat_wait"))}</p>${s.mine?"":`<button class="btn b-rose" data-act="join" ${readOnly?"disabled":""}>${esc(t(s.full?"req_btn_full":"req_btn"))}</button>`}</div>`}
- return `<div class="chat"><div class="msgs" id="msgs" aria-live="polite"></div><div class="compose"><button class="iconbtn" data-act="pick" aria-label="${esc(t("photo"))}" title="${esc(t("photo"))}">📷</button><input type="file" id="file" accept="image/*" hidden><textarea id="msgin" rows="1" maxlength="1000" placeholder="${esc(t("chat_ph"))}"></textarea><button class="btn b-rose" data-act="send">${esc(t("send"))}</button></div></div>`}
+ return `<div class="chat"><div class="msgs" id="msgs" aria-live="polite"></div><div class="compose"><button class="iconbtn" data-act="pick" aria-label="${esc(t("photo"))}" title="${esc(t("photo"))}">📷</button><textarea id="msgin" rows="1" maxlength="1000" placeholder="${esc(t("chat_ph"))}"></textarea><button class="btn b-rose" data-act="send">${esc(t("send"))}</button></div></div>`}
 function photosHTML(x){if(!canChat(x))return chatHTML(x);const ph=msgs(x.id).filter(m=>imgSrc(m));
- return `<div class="row" style="justify-content:space-between"><h3>${esc(t("tab_photos"))} · ${ph.length}</h3><button class="btn b-rose" data-act="pick">📷 ${esc(t("photo_up"))}</button><input type="file" id="file" accept="image/*" hidden></div>
+ return `<div class="row" style="justify-content:space-between"><h3>${esc(t("tab_photos"))} · ${ph.length}</h3><button class="btn b-rose" data-act="pick">📷 ${esc(t("photo_up"))}</button></div>
  ${ph.length?`<div class="photos">${ph.slice().reverse().map(m=>`<button data-act="zoom" data-src="${esc(imgSrc(m))}"><img loading="lazy" src="${esc(imgSrc(m))}" alt=""></button>`).join("")}</div>`:`<div class="locked">${esc(t("photos_empty"))}</div>`}`}
 function bindModal(x){
  const gf=$("#gform");if(gf)gf.onsubmit=async e=>{e.preventDefault();const n=$("#gname").value.trim();if(!n)return;$("#gname").value="";await put("signups",x.id+"__g"+uid(),{tour:x.id,uid:null,guest:n,status:"accepted",by:ME,at:Date.now()});toast(t("t_guest",n))};
  const q=$("#q");if(q){let tm;q.onfocus=()=>search(x,q.value.trim());q.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>search(x,q.value.trim()),250)}}
  const mi=$("#msgin");if(mi)mi.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();sendMsg(x)}};
- const fi=$("#file");if(fi)fi.onchange=()=>{const f=fi.files?.[0];fi.value="";if(f)sendPhoto(x,f)}}
+}
 function openModal(id){if(!S.tours[id]){toast(t("t_notfound"));return}openId=id;mtab="info";$("#ov").classList.add("open");document.body.style.overflow="hidden";renderModal();
  if(/^[A-Za-z0-9-]+$/.test(id))try{history.replaceState(null,"","#t-"+id)}catch(e){}}
 function closeModal(){openId=null;signupFor=null;invitedFlag=false;$("#ov").classList.remove("open");document.body.style.overflow="";stopChat();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
@@ -425,16 +469,22 @@ function paintChat(force){const box=$("#msgs"),x=S.tours[openId];if(!box||!x)ret
   return sep+`<div class="msg${mine?" mine":""}">${mine?"":`<span class="who">${esc(nameIn(x,m.uid))}</span>`}<div class="bub">${src?`<img src="${esc(src)}" alt="" data-act="zoom" data-src="${esc(src)}">`:""}${m.text?esc(m.text):""}</div><span class="who">${esc(time)}${(mine||host)&&!readOnly?` <button class="del" data-act="delmsg" data-id="${esc(m.id)}">${esc(t("del_msg"))}</button>`:""}</span></div>`}).join(""):`<p class="meta" style="text-align:center;margin:auto">${esc(t("chat_empty"))}</p>`;
  if(nearBottom)box.scrollTop=box.scrollHeight;names(list.map(m=>m.uid))}
 async function addMsg(x,body){const m={uid:ME,at:Date.now(),...body};
- if(mode==="db"){try{await db.collection(CPATH(x.id)).add(m);return true}catch(e){fail(e);return false}}
+ if(mode==="db"){try{await db.collection(CPATH(x.id)).add(m);return true}catch(e){console.warn(e);if(String(e?.code||"").includes("permission"))toast(t("photo_perm"));else fail(e);return false}}
  (S.chats[x.id]=S.chats[x.id]||{});const id="m"+uid();S.chats[x.id][id]={id,...m};
  if(!save()){delete S.chats[x.id][id];toast(t("photo_full"));return false}paintChat(true);if(mtab==="photos")renderModal();return true}
 async function sendMsg(x){const mi=$("#msgin");const text=(mi?.value||"").trim().slice(0,1000);if(!text||readOnly)return;mi.value="";const ok=await addMsg(x,{text});if(!ok)mi.value=text;mi.focus()}
-function shrink(file,max,q){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c)};img.onerror=()=>{URL.revokeObjectURL(url);rej()};img.src=url})}
-async function sendPhoto(x,file){if(readOnly){toast(t("t_ro"));return}if(!/^image\//.test(file.type)){toast(t("photo_fail"));return}toast(t("uploading"));
- try{if(mode==="db"&&assets){const c=await shrink(file,1800);const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));const r=await assets.upload(blob,{type:"image/jpeg"});await addMsg(x,{img:r.id,text:""})}
-  else{const max=mode==="db"?900:1000;let c=await shrink(file,max),q=.75,data=c.toDataURL("image/jpeg",q);while(data.length>180000&&q>.35){q-=.1;data=c.toDataURL("image/jpeg",q)}
-   if(data.length>240000){c=await shrink(file,600);data=c.toDataURL("image/jpeg",.6)}await addMsg(x,{data,text:""})}
-  toast("📷 ✓")}catch(e){toast(e?.code==="quota_or_state"||e?.code==="quota_exceeded"?t("photo_full"):t("photo_fail"))}}
+async function shrink(file,max){
+ if(window.createImageBitmap){try{const bm=await createImageBitmap(file,{imageOrientation:"from-image"});const k=Math.min(1,max/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);bm.close&&bm.close();return c}catch(e){}}
+ return shrinkImg(file,max)}
+function shrinkImg(file,max){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c)};img.onerror=()=>{URL.revokeObjectURL(url);rej()};img.src=url})}
+async function sendPhoto(x,file){if(readOnly){toast(t("t_ro"));return}if(file.type&&!/^image\//.test(file.type)){toast(t("photo_fail"));return}toast(t("uploading"));
+ let c;try{c=await shrink(file,mode==="db"&&assets?1800:1000)}catch(e){toast(t("photo_fmt"));return}
+ try{let ok;
+  if(mode==="db"&&assets){const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));const r=await assets.upload(blob,{type:"image/jpeg"});ok=await addMsg(x,{img:r.id,text:""})}
+  else{let q=.75,data=c.toDataURL("image/jpeg",q);while(data.length>180000&&q>.35){q-=.1;data=c.toDataURL("image/jpeg",q)}
+   if(data.length>240000){const c2=document.createElement("canvas"),k=700/Math.max(c.width,c.height);c2.width=Math.round(c.width*k);c2.height=Math.round(c.height*k);c2.getContext("2d").drawImage(c,0,0,c2.width,c2.height);data=c2.toDataURL("image/jpeg",.6)}
+   ok=await addMsg(x,{data,text:""})}
+  if(ok)toast(t("photo_ok"))}catch(e){console.warn(e);toast(e?.code==="quota_or_state"||e?.code==="quota_exceeded"?t("photo_full"):String(e?.code||"").includes("permission")?t("photo_perm"):t("photo_fail"))}}
 
 /* ---------- Schreiben ---------- */
 async function put(col,id,obj){if(mode!=="db"){S[col][id]={id,...obj};save();render();return true}
@@ -484,7 +534,7 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-act]");if
  case"share":if(x&&navigator.share)navigator.share({title:x.title,text:shareText(x)}).catch(()=>{});break;
  case"ics":if(x)saveIcs(x);break;
  case"send":if(x)sendMsg(x);break;
- case"pick":$("#file")?.click();break;
+ case"pick":if(x){pickFor=x.id;PF.value="";PF.click()}break;
  case"delmsg":if(x)delMsg(x,el.dataset.id);break;
  case"zoom":$("#lbimg").src=el.dataset.src;$("#lb").classList.add("open");break}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#lb").classList.contains("open"))$("#lb").classList.remove("open");else if(openId)closeModal()}
@@ -498,6 +548,9 @@ function routeHash(){if(pendingHash.startsWith("#r-")){const id=importRequest(pe
  const m=pendingHash.match(/^#t-([A-Za-z0-9-]+)/);if(m&&S.tours[m[1]]){pendingHash="";invitePrompt(m[1])}}
 
 addEventListener("hashchange",()=>{const h=location.hash;if(/^#(j|r|t)-/.test(h)&&!(openId&&h==="#t-"+openId)){pendingHash=h;routeHash()}});
+let pickFor=null;const PF=document.createElement("input");PF.type="file";PF.accept="image/*";PF.id="pfile";
+PF.setAttribute("aria-hidden","true");PF.tabIndex=-1;PF.style.cssText="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0";document.body.appendChild(PF);
+PF.addEventListener("change",()=>{const f=PF.files&&PF.files[0],x=S.tours[pickFor];if(f&&x)sendPhoto(x,f);PF.value=""});
 /* ---------- Start ---------- */
 renderShell();
 function startLocal(){let did=lsGet("otto-device-id");if(!did){did="u"+uid();lsSet("otto-device-id",did)}ME=did;NAMES[ME]="Du";let saved=null;try{let raw=lsGet(LS_KEY);if(raw&&raw.includes('"me"'))raw=raw.split('"me"').join(JSON.stringify(did)).split('__me"').join("__"+did+'"');saved=JSON.parse(raw||"null")}catch(e){}
